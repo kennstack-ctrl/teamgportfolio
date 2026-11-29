@@ -1,0 +1,2432 @@
+
+/*
+Theme Name: Team G Portfolio
+Description: My custom WordPress portfolio child theme
+Author: Team G
+Version: 1.0.0
+Template: twentytwentyfour
+Text Domain: teamgportfolio
+*/
+
+/* GLOBAL */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+}
+
+.wp-block-button__link {
+    background-color: #1684C7;
+    color: white;
+    border-radius: 8px;
+    padding: 12px 25px;
+}
+
+.wp-block-button__link:hover {
+    background-color: #0d6396;
+}
+
+
+/* ========================================
+   TEAM G HEADER
+======================================== */
+
+.portfolio-header {
+    background: #11131a;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.portfolio-logo {
+    font-size: 26px;
+    font-weight: 900;
+    color: white;
+    text-decoration: none;
+}
+
+.portfolio-logo span {
+    color: #1684C7;
+}
+
+.portfolio-nav {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.portfolio-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.portfolio-nav a:hover {
+    color: #1684C7;
+}
+
+
+/* ========================================
+   HOMEPAGE
+======================================== */
+/* HOMEPAGE BACKGROUND */
+
+.portfolio-home {
+    background: #11131a;
+    color: #ffffff;
+}
+
+/* HOMEPAGE HERO */
+
+.portfolio-hero {
+    min-height: 65vh;
+    padding: 110px 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    background:
+        radial-gradient(
+            circle at 85% 40%,
+            #163e65 0%,
+            transparent 55%
+        ),
+        #11131a;
+}
+
+/* SMALL WELCOME TEXT */
+
+.portfolio-eyebrow {
+    color: #1684C7;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+/* MAIN HEADING */
+
+.portfolio-hero h1 {
+    color: #ffffff;
+    font-size: clamp(44px, 7vw, 100px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.portfolio-hero h1 span {
+    color: #1684C7;
+}
+
+/* DESCRIPTION */
+
+.portfolio-description {
+    color: #c3c6d0;
+    font-size: 18px;
+    max-width: 550px;
+    line-height: 1.8;
+}
+
+/* BUTTON CONTAINER */
+
+.portfolio-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+/* BUTTONS */
+
+.portfolio-btn {
+    display: inline-block;
+    padding: 15px 28px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.portfolio-btn.primary {
+    background: #1684C7;
+    color: #ffffff;
+}
+
+.portfolio-btn.secondary {
+    background: transparent;
+    border: 1px solid #1684C7;
+    color: #ffffff;
+}
+
+.portfolio-btn:hover {
+    transform: translateY(-4px);
+    background: #0d6396;
+    color: #ffffff;
+}
+
+/* THREE HOMEPAGE CARDS */
+
+.portfolio-sections {
+    padding: 40px 6% 100px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.portfolio-section-card {
+    display: block;
+    padding: 40px 28px;
+    background: #1c1f27;
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid #303541;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.portfolio-section-card:hover {
+    transform: translateY(-8px);
+    border-color: #1684C7;
+}
+
+.portfolio-section-card span {
+    color: #1684C7;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.portfolio-section-card h2 {
+    color: #ffffff;
+    font-size: 25px;
+    margin: 20px 0 10px;
+}
+
+.portfolio-section-card p {
+    color: #b7bbc5;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+.portfolio-footer {
+    background: #0b0d12;
+    color: #aaaaaa;
+    text-align: center;
+    padding: 25px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .portfolio-header {
+        flex-direction: column;
+    }
+
+    .portfolio-nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .portfolio-hero {
+        padding: 80px 6%;
+    }
+
+    .portfolio-sections {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-hero h1 {
+        font-size: clamp(38px, 9vw, 65px);
+    }
+}
+
+/* Main solid title stays behind the portrait */
+.member-hero-title,.member-hero-outline {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  pointer-events:none;
+}
+.member-hero-title { z-index:1; }
+.member-hero-outline { z-index:3; }
+.member-hero-title h1,.member-hero-title h2,
+.member-hero-outline h1,.member-hero-outline h2 {
+  font-family:Arial,sans-serif;
+  font-size:clamp(18px,5.6vw,95px);
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:1;
+  letter-spacing:-0.035em;
+  white-space:nowrap;
+  max-width:100%;
+  margin:8px 0;
+}
+.member-hero-title h1 { color:#fff; -webkit-text-fill-color:#fff; -webkit-text-stroke:0; }
+.member-hero-title h2 { color:var(--member-color); -webkit-text-fill-color:var(--member-color); -webkit-text-stroke:0; }
+.member-hero-outline h1,.member-hero-outline h2 {
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1.5px #fff;
+}
+/* Cut-out portrait is centred above solid text, below outlined text */
+.member-portfolio .member-portrait {
+  position:absolute;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  width:680px;
+  max-width:90%;
+  height:800px;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:visible;
+  z-index:2;
+}
+.member-portrait::before { content:none; display:none; }
+.member-portfolio .member-portrait img {
+  display:block;
+  width:100%;
+  max-width:none;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+  border-radius:0;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 83%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 83%,transparent 100%);
+}
+.member-hero::after {
+  content:"";
+  position:absolute;
+  z-index:3;
+  left:50%;bottom:0;
+  transform:translateX(-50%);
+  width:85%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--member-color),transparent);
+  box-shadow:0 8px 25px var(--member-color),0 20px 45px var(--member-dark);
+}
+.member-feature-cards { display:none !important; }
+.member-content-section {
+  position:relative;
+  z-index:4;
+  max-width:1200px;
+  margin:90px auto 0;
+  padding-top:50px;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+.member-section-label { color:var(--member-color); }
+.member-content-section h2 { color:white; }
+.member-content-section h2 span { color:var(--member-color); }
+.member-skills { display:flex;flex-wrap:wrap;gap:12px;margin-top:20px; }
+.member-skills span {
+  padding:12px 20px;
+  background:linear-gradient(135deg,var(--member-dark),#1c1f27);
+  border:1px solid var(--member-color);
+  border-radius:25px;
+  color:white;
+}
+.member-btn.primary {
+  display:inline-block;
+  padding:14px 30px;
+  background:linear-gradient(135deg,var(--member-color),var(--member-dark));
+  color:#fff;
+  border:1px solid var(--member-color);
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:700;
+}
+.member-return { max-width:1200px; margin:60px auto 0; }
+.member-return a { color:var(--member-color);text-decoration:none; }
+/* Fallback styling if older PHP still uses .member-details */
+.member-details { position:relative;z-index:1;text-align:center;width:100%; }
+.member-details h1 { font-size:clamp(18px,5.6vw,95px);white-space:nowrap;line-height:1;color:white;margin:8px 0; }
+.member-details h2 { font-size:clamp(18px,5.6vw,95px);white-space:nowrap;line-height:1;color:var(--member-color);margin:8px 0; }
+.member-eyebrow { color:var(--member-color);letter-spacing:4px;text-align:center; }
+.member-description { max-width:450px;margin:35px auto 0;text-align:center;color:#d0d5df;line-height:1.8; }
+.member-actions { display:flex;justify-content:center;margin-top:25px; }
+@media(max-width:900px) {
+  .member-portfolio .member-hero { min-height:700px; }
+  .member-portfolio .member-portrait { width:520px;height:650px; }
+}
+@media(max-width:600px) {
+  .member-portfolio { padding:30px 5% 70px; }
+  .member-portfolio .member-hero { min-height:540px; }
+  .member-portfolio .member-portrait { width:380px;max-width:95%;height:500px; }
+  .member-hero-title h1,.member-hero-title h2,.member-hero-outline h1,.member-hero-outline h2,
+  .member-details h1,.member-details h2 { font-size:clamp(12px,5vw,30px);letter-spacing:-.03em; }
+  .member-description { font-size:14px;max-width:300px; }
+}
+
+
+/* ==========================================
+   RESTORE TEAMGENE TEAM PAGE COLOURS
+========================================== */
+
+.team-showcase {
+    background: linear-gradient(
+        120deg,
+        #11131a 0%,
+        #14283b 55%,
+        #11131a 100%
+    );
+    min-height: 100vh;
+    padding: 80px 5%;
+    color: #ffffff;
+}
+
+.team-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.team-heading p {
+    color: #aab7c6;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.team-heading h1 {
+    color: #ffffff;
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 900;
+}
+
+.team-heading h2 {
+    color: #1684C7;
+    font-size: 18px;
+    letter-spacing: 3px;
+}
+
+/* RESTORE TEAM MEMBER CARDS */
+
+.team-cards {
+    display: flex;
+    gap: 10px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.team-card {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    background: #1c1f27;
+    text-decoration: none;
+    transition: flex 0.5s ease;
+}
+
+.team-card:hover {
+    flex: 3;
+}
+
+.team-photo {
+    height: 420px;
+    overflow: hidden;
+}
+
+.team-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.team-info {
+    padding: 18px 8px;
+    text-align: center;
+    background: var(--card-color);
+    min-height: 110px;
+}
+
+.team-info h3,
+.team-info p,
+.team-info span {
+    color: #ffffff;
+}
+
+/* ==========================================
+   RESTORE MEMBER PROFILE GRADIENT
+========================================== */
+
+.member-portfolio {
+    position: relative;
+    background: linear-gradient(
+        115deg,
+        #101820 0%,
+        var(--member-dark, #0b344f) 55%,
+        #101820 100%
+    );
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 0 5% 80px;
+}
+
+/* KEEP THE PORTRAIT AND TEXT LAYERING */
+
+.member-portfolio .member-hero {
+    position: relative;
+    min-height: 800px;
+    background: transparent;
+    isolation: isolate;
+}
+
+/* ABOUT, SKILLS AND CONTACT */
+
+.member-content-section {
+    position: relative;
+    z-index: 4;
+    color: #ffffff;
+}
+
+.member-content-section h2 {
+    color: #ffffff;
+}
+
+.member-content-section h2 span,
+.member-section-label {
+    color: var(--member-color, #1684C7);
+}
+
+.member-content-section p {
+    color: #d0d5df;
+}
+
+.member-skills span {
+    color: #ffffff;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+    .team-cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .team-card:hover {
+        flex: 1;
+    }
+
+    .member-portfolio .member-hero {
+        min-height: 700px;
+    }
+}
+
+@media (max-width: 600px) {
+    .team-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .member-portfolio .member-hero {
+        min-height: 540px;
+    }
+}
+
+
+/* =========================================
+   TEAMGENE ORIGINAL TEAM PAGE DESIGN
+========================================= */
+
+.team-showcase {
+    background: linear-gradient(
+        120deg,
+        #11131a 0%,
+        #18354e 65%,
+        #11131a 100%
+    );
+    min-height: 100vh;
+    padding: 70px 5% 100px;
+    color: white;
+}
+
+/* TEAM HEADING */
+
+.team-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.team-heading p {
+    color: #aaaaaa;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.team-heading h1 {
+    color: white;
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 900;
+    margin: 10px 0;
+}
+
+.team-heading h2 {
+    color: #1684C7;
+    font-size: 18px;
+    letter-spacing: 3px;
+}
+
+/* FOUR EXPANDING MEMBER CARDS */
+
+.team-cards {
+    display: flex;
+    gap: 12px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+/* CARD DESIGN */
+
+.team-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--card-dark);
+    text-decoration: none;
+    border: 1px solid var(--card-dark);
+    transition:
+        flex 0.5s ease,
+        border-color 0.3s ease;
+}
+
+/* EXPAND ON HOVER */
+
+.team-card:hover {
+    flex: 3;
+    border-color: var(--card-color);
+}
+
+/* MEMBER PHOTO */
+
+.team-photo {
+    height: 420px;
+    overflow: hidden;
+    background: linear-gradient(
+        160deg,
+        #101820 0%,
+        var(--card-dark) 60%,
+        var(--card-color) 160%
+    );
+}
+
+.team-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.5s ease;
+}
+
+.team-card:hover .team-photo img {
+    transform: scale(1.03);
+}
+
+/* COLOURED INFORMATION AREA */
+
+.team-info {
+    flex: 1;
+    padding: 18px 8px;
+    min-height: 110px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        var(--card-color),
+        var(--card-dark)
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.team-info h3 {
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.team-info p {
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.team-info span {
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-top: 6px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .team-cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .team-card:hover {
+        flex: 1;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    .team-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .team-photo {
+        height: 380px;
+    }
+}
+
+.member-hero-title,
+.member-hero-outline {
+    justify-content: center !important;
+    transform: translateY(180px) !important;
+}
+
+
+
+
+
+/* ==========================================
+   TEAMGENE PROJECTS PAGE
+   ========================================== */
+
+.teamgene-projects {
+    background: #11131a;
+    color: #ffffff;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.teamgene-projects * {
+    box-sizing: border-box;
+}
+
+.teamgene-projects .projects-container {
+    width: 88%;
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* HERO */
+
+.teamgene-projects .projects-hero {
+    padding: 120px 0 110px;
+    background: linear-gradient(
+        115deg,
+        #11131a 20%,
+        #0b344f 100%
+    );
+}
+
+.teamgene-projects .projects-eyebrow {
+    color: #1684c7;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.teamgene-projects .projects-hero h1 {
+    color: #ffffff;
+    font-size: clamp(55px, 8vw, 120px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -4px;
+    margin: 0 0 35px;
+}
+
+.teamgene-projects .projects-hero h1 span {
+    color: #1684c7;
+}
+
+.teamgene-projects .projects-intro {
+    color: #c5cbd4;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+/* PROJECT SECTION */
+
+.teamgene-projects .projects-section {
+    padding: 100px 0 130px;
+}
+
+.teamgene-projects .projects-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 55px;
+}
+
+.teamgene-projects .projects-section-heading h2 {
+    color: #ffffff;
+    font-size: clamp(35px, 4vw, 55px);
+    font-weight: 800;
+    margin: 0;
+}
+
+.teamgene-projects .projects-section-heading > p {
+    color: #aab3c0;
+    max-width: 300px;
+    line-height: 1.7;
+}
+
+/* PROJECT GRID */
+
+.teamgene-projects .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* CARDS */
+
+.teamgene-projects .project-card {
+    background: #1b1e27;
+    border: 1px solid #303541;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.teamgene-projects .project-card:hover {
+    transform: translateY(-10px);
+    border-color: #1684c7;
+}
+
+/* PROJECT IMAGES */
+
+.teamgene-projects .project-image {
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    background: #0b344f;
+}
+
+.teamgene-projects .project-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.teamgene-projects .project-card:hover .project-image img {
+    transform: scale(1.06);
+}
+
+/* IMAGE PLACEHOLDER */
+
+.teamgene-projects .project-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(
+        135deg,
+        #0b344f,
+        #1684c7
+    );
+}
+
+.teamgene-projects .project-placeholder span {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: #ffffff;
+}
+
+.teamgene-projects .project-placeholder strong {
+    font-size: 90px;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.18);
+}
+
+/* CARD CONTENT */
+
+.teamgene-projects .project-details {
+    padding: 30px;
+}
+
+.teamgene-projects .project-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #1684c7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.teamgene-projects .project-details h3 {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 15px;
+}
+
+.teamgene-projects .project-details p {
+    color: #b4bac5;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.teamgene-projects .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #1684c7;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: gap 0.3s ease;
+}
+
+.teamgene-projects a.project-link:hover {
+    gap: 20px;
+    color: #ffffff;
+}
+
+.teamgene-projects .project-link-disabled {
+    color: #8b98a7;
+    cursor: default;
+}
+
+/* BOTTOM SECTION */
+
+.teamgene-projects .projects-bottom {
+    padding: 110px 0;
+    text-align: center;
+    background: #0b1622;
+    border-top: 1px solid #303541;
+}
+
+.teamgene-projects .projects-bottom h2 {
+    color: #ffffff;
+    font-size: clamp(45px, 7vw, 95px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0 0 30px;
+}
+
+.teamgene-projects .projects-bottom h2 span {
+    color: #1684c7;
+}
+
+.teamgene-projects .projects-bottom p:not(.projects-eyebrow) {
+    color: #b4bac5;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 0 auto 35px;
+}
+
+.teamgene-projects .projects-team-btn {
+    display: inline-block;
+    background: #1684c7;
+    color: #ffffff;
+    padding: 16px 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.teamgene-projects .projects-team-btn:hover {
+    background: #0d6396;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .teamgene-projects .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .teamgene-projects .projects-hero {
+        padding: 80px 0;
+    }
+
+    .teamgene-projects .projects-hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .teamgene-projects .projects-intro {
+        font-size: 16px;
+    }
+
+    .teamgene-projects .projects-section {
+        padding: 70px 0;
+    }
+
+    .teamgene-projects .projects-section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .teamgene-projects .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .teamgene-projects .project-image {
+        height: 230px;
+    }
+
+    .teamgene-projects .projects-bottom {
+        padding: 80px 0;
+    }
+}
+
+
+
+
+/* TEAMGENE PROJECTS HEADER */
+
+.projects-custom-header {
+    width: 100%;
+    background: #101218;
+    padding: 30px 0;
+}
+
+.projects-custom-header .projects-nav-container {
+    width: 100%;
+    max-width: none;
+    padding: 0 6%;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.projects-custom-header .projects-logo {
+    display: block;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.projects-custom-header .projects-logo span {
+    color: #1684c7;
+}
+
+.projects-custom-header .projects-navigation {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 30px;
+    margin: 0 0 0 auto;
+    padding: 0;
+}
+
+.projects-custom-header .projects-navigation a {
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.projects-custom-header .projects-navigation a:hover {
+    color: #1684c7;
+}
+
+@media (max-width: 768px) {
+    .projects-custom-header .projects-nav-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .projects-custom-header .projects-navigation {
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 0;
+        gap: 16px;
+    }
+}
+
+
+
+
+/* =========================================
+   TEAMGENE - ABOUT PAGE
+========================================= */
+
+body.teamgene-about-page {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #11131a 0%,
+        #101c2b 55%,
+        #0b344f 100%
+    );
+    color: #ffffff;
+}
+
+.tg-about,
+.tg-about * {
+    box-sizing: border-box;
+}
+
+.tg-about {
+    --about-blue: #1684C7;
+    --about-white: #ffffff;
+    --about-muted: #aeb9c8;
+
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 6%;
+    color: var(--about-white);
+}
+
+.teamgene-about-page .portfolio-nav a.active {
+    color: #1684C7;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+
+.tg-about-hero {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 100px 0 80px;
+}
+
+.tg-about-eyebrow {
+    color: var(--about-blue);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+}
+
+.tg-about-hero h1 {
+    font-size: clamp(38px, 6vw, 88px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -3px;
+    color: #ffffff;
+    margin: 0;
+}
+
+.tg-about h1 span,
+.tg-about h2 span {
+    color: var(--about-blue);
+}
+
+.tg-about-subtitle {
+    color: var(--about-muted);
+    font-size: 18px;
+    line-height: 1.7;
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   ABOUT INTRODUCTION
+========================================= */
+
+
+.tg-about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+    padding: 80px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+
+.tg-about-intro-heading h2 {
+    font-size: clamp(48px, 7vw, 100px);
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -3px;
+    margin: 0;
+    color: #ffffff;
+}
+
+.tg-about-intro-text p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--about-muted);
+    margin: 0 0 20px;
+}
+
+.tg-about-intro-text p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.tg-about-section-heading {
+    margin-bottom: 40px;
+}
+
+.tg-about-section-heading h2 {
+    font-size: clamp(30px, 4vw, 54px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    color: #ffffff;
+    margin: 0;
+}
+
+
+/* =========================================
+   MISSION AND VISION
+========================================= */
+
+.tg-about-purpose {
+    padding: 85px 0 40px;
+}
+
+.tg-about-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+/* =========================================
+   GENERAL CARDS
+========================================= */
+
+.tg-about-card {
+    position: relative;
+    padding: 35px;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.tg-about-card:hover {
+    transform: translateY(-6px);
+    background: rgba(22,132,199,0.08);
+    border-color: #1684C7;
+}
+
+.tg-about-number {
+    display: block;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--about-blue);
+    margin-bottom: 30px;
+}
+
+.tg-about-card h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    margin: 0 0 15px;
+}
+
+.tg-about-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--about-muted);
+    margin: 0;
+}
+
+
+/* =========================================
+   CORE VALUES
+========================================= */
+
+.tg-about-values {
+    padding: 65px 0;
+}
+
+.tg-about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tg-about-values-grid .tg-about-card {
+    padding: 28px;
+}
+
+.tg-about-values-grid .tg-about-card h3 {
+    font-size: 17px;
+}
+
+.tg-about-values-grid .tg-about-card p {
+    font-size: 14px;
+}
+
+
+/* =========================================
+   WHAT WE DO
+========================================= */
+
+.tg-about-expertise {
+    padding: 65px 0 85px;
+}
+
+.tg-about-expertise-list {
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.tg-about-expertise-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 28px 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    transition: background 0.3s ease,
+                padding 0.3s ease;
+}
+
+.tg-about-expertise-item:hover {
+    background: rgba(22,132,199,0.08);
+    padding-left: 25px;
+}
+
+.tg-about-expertise-item span {
+    color: var(--about-blue);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.tg-about-expertise-item h3 {
+    flex: 1;
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+}
+
+.tg-about-expertise-item span:last-child {
+    font-size: 26px;
+}
+
+
+/* =========================================
+   CALL TO ACTION
+========================================= */
+
+.tg-about-cta {
+    padding: 85px 25px;
+    margin-bottom: 70px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        rgba(22,132,199,0.12),
+        rgba(11,52,79,0.3)
+    );
+    border: 1px solid rgba(22,132,199,0.25);
+    border-radius: 16px;
+}
+
+.tg-about-cta h2 {
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: #ffffff;
+    margin: 0 0 25px;
+}
+
+.tg-about-cta > p:not(.tg-about-eyebrow) {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--about-muted);
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.tg-about-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tg-about-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 28px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.tg-about-btn.primary {
+    background: #1684C7;
+    border: 1px solid #1684C7;
+    color: #ffffff;
+}
+
+.tg-about-btn.primary:hover {
+    background: #0d6396;
+    border-color: #0d6396;
+    transform: translateY(-3px);
+}
+
+.tg-about-btn.secondary {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #ffffff;
+}
+
+.tg-about-btn.secondary:hover {
+    border-color: #1684C7;
+    color: #1684C7;
+    transform: translateY(-3px);
+}
+
+.tg-about-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .tg-about-values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tg-about-intro {
+        gap: 40px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .tg-about {
+        padding: 0 6%;
+    }
+
+    .tg-about-hero {
+        min-height: 320px;
+        padding: 70px 0 50px;
+    }
+
+    .tg-about-hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .tg-about-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .tg-about-subtitle {
+        font-size: 15px;
+    }
+
+    .tg-about-intro {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 50px 0;
+    }
+
+    .tg-about-purpose-grid,
+    .tg-about-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tg-about-purpose,
+    .tg-about-values,
+    .tg-about-expertise {
+        padding: 45px 0;
+    }
+
+    .tg-about-card {
+        padding: 25px;
+    }
+
+    .tg-about-expertise-item {
+        gap: 15px;
+        padding: 20px 5px;
+    }
+
+    .tg-about-expertise-item h3 {
+        font-size: 16px;
+    }
+
+    .tg-about-cta {
+        padding: 50px 20px;
+        margin-bottom: 40px;
+    }
+
+    .tg-about-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tg-about-card,
+    .tg-about-btn,
+    .tg-about-expertise-item {
+        transition: none;
+    }
+
+    .tg-about-card:hover,
+    .tg-about-btn:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   ABOUT PAGE - FULL WIDTH FIX
+========================================= */
+
+body.teamgene-about-page main.tg-about {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 6% !important;
+    box-sizing: border-box;
+}
+
+body.teamgene-about-page .tg-about > section {
+    width: 100%;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+body.teamgene-about-page .tg-about-hero {
+    align-items: flex-start !important;
+    text-align: left !important;
+}
+
+body.teamgene-about-page .tg-about-intro {
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+    body.teamgene-about-page .tg-about-intro {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+
+
+/* =========================================
+   TEAMGENE - CONTACT PAGE
+========================================= */
+
+body.teamgene-contact-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #11131a;
+    color: #ffffff;
+}
+
+.tg-contact,
+.tg-contact * {
+    box-sizing: border-box;
+}
+
+body.teamgene-contact-page main.tg-contact {
+    --contact-blue: #1684C7;
+    --contact-white: #ffffff;
+    --contact-muted: #aeb9c8;
+
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #ffffff;
+}
+
+body.teamgene-contact-page .tg-contact > section {
+    max-width: none !important;
+}
+
+.teamgene-contact-page .portfolio-nav a.active {
+    color: #1684C7;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.tg-contact-hero {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+
+    width: 100%;
+    margin: 0 !important;
+    padding: 100px 6% 90px;
+
+    background: linear-gradient(
+        110deg,
+        #11131a 35%,
+        #153653 100%
+    );
+}
+
+.tg-contact-eyebrow {
+    color: var(--contact-blue);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+}
+
+.tg-contact-hero h1 {
+    font-size: clamp(38px, 6vw, 88px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -3px;
+    color: #ffffff;
+    margin: 0;
+}
+
+.tg-contact h1 span,
+.tg-contact h2 span {
+    color: var(--contact-blue);
+}
+
+.tg-contact-subtitle {
+    color: var(--contact-muted);
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 25px 0 0;
+}
+
+
+/* =========================================
+   CONTACT CONTENT
+========================================= */
+
+.tg-contact-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr)
+                           minmax(0, 1.1fr);
+    align-items: start;
+    gap: 70px;
+
+    width: 100%;
+    margin: 0 !important;
+    padding: 85px 6%;
+}
+
+.tg-contact-info h2 {
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: #ffffff;
+    margin: 0 0 25px;
+}
+
+.tg-contact-description {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--contact-muted);
+    margin: 0 0 35px;
+    max-width: 500px;
+}
+
+
+/* =========================================
+   CONTACT INFORMATION CARDS
+========================================= */
+
+.tg-contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.tg-contact-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 22px;
+    background: #1b1e27;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+.tg-contact-card:hover {
+    transform: translateX(5px);
+    border-color: #1684C7;
+    background: rgba(22,132,199,0.08);
+}
+
+.tg-contact-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    background: rgba(22,132,199,0.12);
+    color: #1684C7;
+    border-radius: 8px;
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.tg-contact-card h3 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #1684C7;
+    margin: 0 0 8px;
+}
+
+.tg-contact-card p,
+.tg-contact-card a {
+    color: #ffffff;
+    font-size: 15px;
+    text-decoration: none;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.tg-contact-card a:hover {
+    color: #1684C7;
+}
+
+
+/* =========================================
+   CONTACT FORM
+========================================= */
+
+.tg-contact-form-wrapper {
+    background: #1b1e27;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 40px;
+    min-width: 0;
+}
+
+.tg-contact-form-wrapper h2 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.tg-contact-form-description {
+    color: var(--contact-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 30px;
+}
+
+.tg-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.tg-contact-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tg-contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.tg-contact-field label {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tg-contact-field input,
+.tg-contact-field textarea {
+    width: 100%;
+    padding: 15px;
+
+    background: #11131a;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.tg-contact-field input::placeholder,
+.tg-contact-field textarea::placeholder {
+    color: #7e8999;
+}
+
+.tg-contact-field input:focus,
+.tg-contact-field textarea:focus {
+    border-color: #1684C7;
+    box-shadow: 0 0 0 3px rgba(22,132,199,0.12);
+}
+
+.tg-contact-field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.tg-contact-submit {
+    width: 100%;
+    padding: 17px 25px;
+
+    background: #1684C7;
+    border: 1px solid #1684C7;
+    border-radius: 6px;
+
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tg-contact-submit:hover {
+    background: #0d6396;
+    border-color: #0d6396;
+    transform: translateY(-3px);
+}
+
+#tg-contact-status {
+    color: #aeb9c8;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+#tg-contact-status:empty {
+    display: none;
+}
+
+
+/* =========================================
+   BOTTOM CALL TO ACTION
+========================================= */
+
+.tg-contact-cta {
+    width: auto;
+    margin: 0 6% 70px !important;
+    padding: 75px 30px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        rgba(22,132,199,0.12),
+        rgba(11,52,79,0.3)
+    );
+
+    border: 1px solid rgba(22,132,199,0.25);
+    border-radius: 12px;
+}
+
+.tg-contact-cta h2 {
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    color: #ffffff;
+    margin: 0 0 25px;
+}
+
+.tg-contact-cta > p:not(.tg-contact-eyebrow) {
+    color: var(--contact-muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+
+/* =========================================
+   CTA BUTTONS
+========================================= */
+
+.tg-contact-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tg-contact-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px 28px;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.tg-contact-btn.primary {
+    background: #1684C7;
+    border: 1px solid #1684C7;
+    color: #ffffff;
+}
+
+.tg-contact-btn.primary:hover {
+    background: #0d6396;
+    border-color: #0d6396;
+    transform: translateY(-3px);
+}
+
+.tg-contact-btn.secondary {
+    background: transparent;
+    border: 1px solid #1684C7;
+    color: #ffffff;
+}
+
+.tg-contact-btn.secondary:hover {
+    background: rgba(22,132,199,0.1);
+    transform: translateY(-3px);
+}
+
+.tg-contact-btn:focus-visible,
+.tg-contact-submit:focus-visible,
+.tg-contact-card a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .tg-contact-content {
+        gap: 35px;
+    }
+
+    .tg-contact-form-wrapper {
+        padding: 30px;
+    }
+
+    .tg-contact-form-row {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .tg-contact-hero {
+        min-height: 320px;
+        padding: 70px 6% 50px;
+    }
+
+    .tg-contact-hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .tg-contact-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .tg-contact-subtitle {
+        font-size: 15px;
+    }
+
+    .tg-contact-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 50px 6%;
+    }
+
+    .tg-contact-form-wrapper {
+        padding: 25px;
+    }
+
+    .tg-contact-card {
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .tg-contact-form-wrapper h2 {
+        font-size: 25px;
+    }
+
+    .tg-contact-cta {
+        padding: 50px 20px;
+        margin-bottom: 40px !important;
+    }
+
+    .tg-contact-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tg-contact-card,
+    .tg-contact-btn,
+    .tg-contact-submit {
+        transition: none;
+    }
+
+    .tg-contact-card:hover,
+    .tg-contact-btn:hover,
+    .tg-contact-submit:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   HOMEPAGE - TECHNOLOGIES AND TOOLS
+========================================= */
+
+.tg-home-tools,
+.tg-home-tools * {
+    box-sizing: border-box;
+}
+
+.tg-home-tools {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 70px 6% 90px;
+    background: #11131a;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.tg-home-tools-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.tg-home-tools-eyebrow {
+    color: #1684C7;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+}
+
+.tg-home-tools-heading h2 {
+    color: #ffffff;
+    font-size: clamp(28px, 4vw, 54px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin: 0 0 20px;
+}
+
+.tg-home-tools-heading h2 span {
+    color: #1684C7;
+}
+
+.tg-home-tools-description {
+    color: #aeb9c8;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* =========================================
+   TECHNOLOGY SLIDER CONTAINER
+========================================= */
+
+.tg-tools-slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 35px 0;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   SCROLLING ANIMATION
+========================================= */
+
+.tg-tools-track {
+    display: flex;
+    width: max-content;
+    animation: tg-tools-scroll 30s linear infinite;
+}
+
+.tg-tools-group {
+    display: flex;
+    flex-shrink: 0;
+    width: max(88vw, 900px);
+    justify-content: space-around;
+    align-items: center;
+}
+
+@keyframes tg-tools-scroll {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+/* Pause animation when hovered */
+
+.tg-tools-slider:hover .tg-tools-track {
+    animation-play-state: paused;
+}
+
+
+/* =========================================
+   TECHNOLOGY LOGOS
+========================================= */
+
+.tg-home-tool {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-width: 140px;
+    padding: 20px 10px;
+    transition: transform 0.3s ease;
+}
+
+.tg-home-tool img {
+    display: block;
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    transition: transform 0.3s ease,
+                filter 0.3s ease;
+}
+
+.tg-home-tool span {
+    color: #aeb9c8;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+
+/* =========================================
+   WORDPRESS LOGO
+========================================= */
+
+.tg-home-tool img[src*="wordpress-original"] {
+    filter: brightness(0) invert(1);
+}
+
+
+/* =========================================
+   HOVER EFFECTS
+========================================= */
+
+.tg-home-tool:hover {
+    transform: translateY(-8px);
+}
+
+.tg-home-tool:hover img {
+    transform: scale(1.12);
+    filter: drop-shadow(
+        0 0 15px rgba(22,132,199,0.65)
+    );
+}
+
+.tg-home-tool:hover img[src*="wordpress-original"] {
+    filter: brightness(0) invert(1)
+            drop-shadow(
+                0 0 15px rgba(22,132,199,0.65)
+            );
+}
+
+.tg-home-tool:hover span {
+    color: #1684C7;
+}
+
+
+/* =========================================
+   FADE EFFECT ON BOTH SIDES
+========================================= */
+
+.tg-tools-slider::before,
+.tg-tools-slider::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 70px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.tg-tools-slider::before {
+    left: 0;
+    background: linear-gradient(
+        to right,
+        #171920,
+        transparent
+    );
+}
+
+.tg-tools-slider::after {
+    right: 0;
+    background: linear-gradient(
+        to left,
+        #171920,
+        transparent
+    );
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .tg-home-tools {
+        padding: 45px 6% 60px;
+    }
+
+    .tg-home-tools-heading {
+        margin-bottom: 30px;
+    }
+
+    .tg-home-tools-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .tg-home-tools-description {
+        font-size: 14px;
+    }
+
+    .tg-tools-group {
+        width: 720px;
+    }
+
+    .tg-home-tool {
+        min-width: 120px;
+    }
+
+    .tg-home-tool img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .tg-home-tool span {
+        font-size: 13px;
+    }
+
+    .tg-tools-slider::before,
+    .tg-tools-slider::after {
+        width: 30px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tg-tools-track {
+        animation: none;
+        width: 100%;
+    }
+
+    .tg-tools-group {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .tg-tools-group[aria-hidden="true"] {
+        display: none;
+    }
+
+    .tg-home-tool,
+    .tg-home-tool img,
+    .tg-home-tool span {
+        transition: none;
+    }
+
+    .tg-home-tool:hover,
+    .tg-home-tool:hover img {
+        transform: none;
+    }
+
+    .tg-tools-slider::before,
+    .tg-tools-slider::after {
+        display: none;
+    }
+
+}
+
