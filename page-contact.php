@@ -99,60 +99,60 @@
                 create together.
             </p>
 
+<div class="tg-contact-details">
 
-            <div class="tg-contact-details">
+    <!-- EMAIL -->
+    <a class="tg-contact-card"
+       href="mailto:occ.bokingokenan@gmail.com">
 
-                <article class="tg-contact-card">
+        <div class="tg-contact-icon">
+            &#9993;
+        </div>
 
-                    <div class="tg-contact-icon">
-                        &#9993;
-                    </div>
+        <div>
+            <h3>EMAIL</h3>
+            <span>occ.bokingokenan@gmail.com</span>
+        </div>
 
-                    <div>
-                        <h3>EMAIL</h3>
-
-                        <a href="mailto:teamgene@example.com">
-                            teamgene@example.com
-                        </a>
-                    </div>
-
-                </article>
+    </a>
 
 
-                <article class="tg-contact-card">
+    <!-- LOCATION -->
+    <a class="tg-contact-card"
+       href="https://www.google.com/maps/search/?api=1&amp;query=Philippines"
+       target="_blank"
+       rel="noopener noreferrer">
 
-                    <div class="tg-contact-icon">
-                        &#9678;
-                    </div>
+        <div class="tg-contact-icon">
+            &#9678;
+        </div>
 
-                    <div>
-                        <h3>LOCATION</h3>
-                        <p>Philippines</p>
-                    </div>
+        <div>
+            <h3>LOCATION</h3>
+            <span>Philippines</span>
+        </div>
 
-                </article>
+    </a>
 
 
-                <article class="tg-contact-card">
+    <!-- GITHUB -->
+    <a class="tg-contact-card"
+       href="https://github.com/kennstack-ctrl/teamgportfolio"
+       target="_blank"
+       rel="noopener noreferrer">
 
-                    <div class="tg-contact-icon">
-                        &lt;/&gt;
-                    </div>
+        <div class="tg-contact-icon">
+            &lt;/&gt;
+        </div>
 
-                    <div>
-                        <h3>GITHUB</h3>
+        <div>
+            <h3>GITHUB</h3>
+            <span>Explore our repository &rarr;</span>
+        </div>
 
-                        <a href="https://github.com/"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            Explore our repository &rarr;
-                        </a>
-                    </div>
+    </a>
 
-                </article>
-
-            </div>
-
+</div>
         </div>
 
 

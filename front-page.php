@@ -54,6 +54,12 @@
         </div>
     </section>
 
+
+
+
+
+
+
     <section class="portfolio-sections">
 
         <a class="portfolio-section-card"
@@ -78,79 +84,41 @@
         </a>
 
     </section>
+    
+</main>
 
 
+    <!-- INFINITE SCROLLING TEXT -->
 
-    <!-- =========================================
-     TECHNOLOGIES AND TOOLS
-========================================= -->
+<section class="tg-marquee" aria-label="Create, innovate, collaborate and develop">
 
-<section class="tg-home-tools">
+    <div class="tg-marquee-track" aria-hidden="true">
 
-    <div class="tg-home-tools-heading">
+        <div class="tg-marquee-group">
+            <span>CREATE</span>
+            <span class="tg-marquee-star">✦</span>
+            <span>INNOVATE</span>
+            <span class="tg-marquee-star">✦</span>
+            <span>COLLABORATE</span>
+            <span class="tg-marquee-star">✦</span>
+            <span>DEVELOP</span>
+            <span class="tg-marquee-star">✦</span>
+        </div>
 
-        <p class="tg-home-tools-eyebrow">
-            TECHNOLOGIES &amp; TOOLS
-        </p>
-
-        <h2>THE TOOLS BEHIND <span>OUR WORK.</span></h2>
-
-        <p class="tg-home-tools-description">
-            The technologies we use to turn ideas
-            into meaningful digital experiences.
-        </p>
-
-    </div>
-
-    <?php
-    $tg_tools = array(
-        array('HTML', 'html5/html5-original.svg'),
-        array('CSS', 'css3/css3-original.svg'),
-        array('JavaScript', 'javascript/javascript-original.svg'),
-        array('PHP', 'php/php-original.svg'),
-        array('WordPress', 'wordpress/wordpress-original.svg'),
-        array('VS Code', 'vscode/vscode-original.svg')
-    );
-    ?>
-
-    <div class="tg-tools-slider">
-
-        <div class="tg-tools-track">
-
-            <?php for ($i = 0; $i < 2; $i++) : ?>
-
-                <div class="tg-tools-group"
-                    <?php if ($i === 1) echo 'aria-hidden="true"'; ?>>
-
-                    <?php foreach ($tg_tools as $tool) : ?>
-
-                        <div class="tg-home-tool">
-
-                            <img
-                                src="<?php echo esc_url(
-                                    'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/' . $tool[1]
-                                ); ?>"
-                                alt=""
-                            >
-
-                            <span>
-                                <?php echo esc_html($tool[0]); ?>
-                            </span>
-
-                        </div>
-
-                    <?php endforeach; ?>
-
-                </div>
-
-            <?php endfor; ?>
-
+        <div class="tg-marquee-group">
+            <span>CREATE</span>
+            <span class="tg-marquee-star">✦</span>
+            <span>INNOVATE</span>
+            <span class="tg-marquee-star">✦</span>
+            <span>COLLABORATE</span>
+            <span class="tg-marquee-star">✦</span>
+            <span>DEVELOP</span>
+            <span class="tg-marquee-star">✦</span>
         </div>
 
     </div>
 
 </section>
-</main>
 
 <footer class="portfolio-footer">
     <p>&copy; <?php echo esc_html(date('Y')); ?> TeamGene Portfolio. All rights reserved.</p>

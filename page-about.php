@@ -76,29 +76,75 @@
         <div class="tg-about-intro-text">
 
             <p>
-                TeamGene is a group of aspiring technology
-                professionals brought together by a shared
-                passion for innovation, creativity and
-                problem-solving.
+                TeamGene is a group of aspiring technology professionals brought together by a shared passion for innovation, creativity and problem-solving. We believe that technology is more than just writing code — it is about creating meaningful experiences, addressing real-world challenges and turning ideas into practical solutions.
             </p>
 
             <p>
-                With diverse skills and perspectives, we work
-                collaboratively to transform ideas into
-                meaningful and functional digital solutions.
+                With diverse skills, perspectives and individual strengths, we work collaboratively to develop functional, reliable and user-focused digital solutions. We value open communication, teamwork and creative thinking, recognising that great ideas often come from combining different perspectives, each member plays an important role in achieving our shared goals.
             </p>
-
+           
             <p>
-                Our team combines project management, technical
-                writing, system analysis and programming to
-                bring concepts to life. Every project is an
-                opportunity to learn, improve and grow together.
+               As aspiring technology professionals, we are committed to continuous learning, exploring emerging technologies and improving our technical and creative abilities. We embrace challenges as opportunities to discover new possibilities, strengthen our skills and grow both individually and as a team.
             </p>
-
+  
         </div>
 
     </section>
 
+
+    <!-- TEAM PHOTO GALLERY -->
+
+<section class="tg-about-gallery">
+
+    <div class="tg-about-section-heading">
+
+        <p class="tg-about-eyebrow">
+            BEHIND THE SCENES
+        </p>
+
+        <h2>
+            MORE THAN <span>JUST CODE.</span>
+        </h2>
+
+        <p class="tg-gallery-description">
+            A glimpse into our journey, collaboration
+            and creativity.
+        </p>
+
+    </div>
+
+    <div class="tg-masonry-gallery">
+
+        <?php
+        $gallery_photos = [
+            'photo-1.jpg',
+            'photo-2.jpg',
+            'photo-4.jpg',
+            'photo-6.jpg',
+            'photo-7.jpg'
+        ];
+
+        foreach ($gallery_photos as $index => $photo) :
+        ?>
+
+            <figure class="tg-masonry-item photo-<?php echo $index + 1; ?>">
+
+                <img
+                    src="<?php echo esc_url(
+                        get_stylesheet_directory_uri() .
+                        '/assets/images/' . $photo
+                    ); ?>"
+                    alt="TeamGene gallery photo <?php echo $index + 1; ?>"
+                    loading="lazy"
+                >
+
+            </figure>
+
+        <?php endforeach; ?>
+
+    </div>
+
+</section>
 
     <!-- MISSION AND VISION -->
 

@@ -2235,7 +2235,7 @@ body.teamgene-contact-page .tg-contact > section {
 
 }
 
-/* Pause animation when hovered */
+Pause animation when hovered
 
 .tg-tools-slider:hover .tg-tools-track {
     animation-play-state: paused;
@@ -2430,3 +2430,413 @@ body.teamgene-contact-page .tg-contact > section {
 
 }
 
+/* =========================================
+   ABOUT PAGE - MASONRY PHOTO GALLERY
+========================================= */
+
+.tg-about-gallery {
+    width: 100%;
+    padding: 70px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.tg-gallery-description {
+    color: #aeb9c8;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 15px 0 0;
+}
+
+
+/* =========================================
+   AUTOMATIC MASONRY LAYOUT
+========================================= */
+
+.tg-masonry-gallery {
+    display: block;
+    column-count: 3;
+    column-gap: 18px;
+    width: 100%;
+}
+
+
+/* =========================================
+   INDIVIDUAL PHOTO CONTAINERS
+========================================= */
+
+.tg-masonry-item {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0 0 18px;
+    padding: 0;
+    break-inside: avoid;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #11131a;
+    transition: border-color 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+
+/* =========================================
+   AUTOMATIC IMAGE SIZING
+========================================= */
+
+.tg-masonry-item img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    filter: brightness(0.95);
+    transition: filter 0.6s ease;
+}
+
+
+/* =========================================
+   HOVER EFFECT
+========================================= */
+
+.tg-masonry-item:hover {
+    border-color: #1684C7;
+    box-shadow: 0 0 25px rgba(22,132,199,0.15);
+}
+
+.tg-masonry-item:hover img {
+    transform: none;
+    filter: brightness(1);
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .tg-masonry-gallery {
+        column-count: 2;
+        column-gap: 15px;
+    }
+
+    .tg-masonry-item {
+        margin-bottom: 15px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .tg-about-gallery {
+        padding: 45px 0;
+    }
+
+    .tg-masonry-gallery {
+        column-count: 2;
+        column-gap: 12px;
+    }
+
+    .tg-masonry-item {
+        margin-bottom: 12px;
+    }
+
+    .tg-gallery-description {
+        font-size: 14px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .tg-masonry-gallery {
+        column-count: 1;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tg-masonry-item,
+    .tg-masonry-item img {
+        transition: none;
+    }
+
+}
+
+
+/* =========================================
+   TEAMGENE - FLOATING PARTICLES
+========================================= */
+
+.tg-particle-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+#tg-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   INFINITE SCROLLING TEXT
+========================================= */
+
+.tg-marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 30px 0;
+    background: #11131a;
+    border-top: 1px solid rgba(22,132,199,0.2);
+    border-bottom: 1px solid rgba(22,132,199,0.2);
+}
+
+.tg-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: tg-marquee-scroll 30s linear infinite;
+    will-change: transform;
+}
+
+.tg-marquee-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-shrink: 0;
+    min-width: 100vw;
+    gap: 45px;
+    padding-right: 45px;
+    box-sizing: border-box;
+}
+
+.tg-marquee-group span {
+    font-family: Arial, sans-serif;
+    font-size: clamp(28px, 4vw, 65px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px #1684C7;
+}
+
+.tg-marquee-group .tg-marquee-star {
+    font-size: 30px;
+    color: #1684C7;
+    -webkit-text-stroke: 0;
+}
+
+
+/* =========================================
+   SCROLLING ANIMATION
+========================================= */
+
+@keyframes tg-marquee-scroll {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* Pause animation when hovered
+
+.tg-marquee:hover .tg-marquee-track {
+    animation-play-state: paused;
+} */
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .tg-marquee {
+        padding: 20px 0;
+    }
+
+    .tg-marquee-group {
+        gap: 25px;
+        padding-right: 25px;
+    }
+
+    .tg-marquee-group span {
+        font-size: 28px;
+        letter-spacing: 2px;
+    }
+
+    .tg-marquee-group .tg-marquee-star {
+        font-size: 20px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tg-marquee-track {
+        animation: none;
+    }
+
+    #tg-particles {
+        display: none;
+    }
+
+}
+
+/* =========================================
+   TECHNOLOGY LOGOS - CLICKABLE LINKS
+========================================= */
+
+.tg-home-tool.tg-tool-link {
+    text-decoration: none !important;
+    color: #aeb9c8;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.tg-tool-link img {
+    transition: transform 0.3s ease,
+                filter 0.3s ease;
+}
+
+.tg-tool-link span {
+    transition: color 0.3s ease;
+}
+
+
+/* =========================================
+   LOGO HOVER EFFECT
+========================================= */
+
+.tg-tool-link:hover {
+    transform: translateY(-6px);
+}
+
+.tg-tool-link:hover img {
+    transform: scale(1.15);
+    filter: drop-shadow(
+        0 0 12px rgba(22,132,199,0.6)
+    );
+}
+
+.tg-tool-link:hover span {
+    color: #1684C7;
+}
+
+
+/* =========================================
+   PAUSE SCROLLING ON HOVER
+========================================= */
+
+.tg-tools-slider:hover .tg-tools-track,
+.tg-tools-slider:focus-within .tg-tools-track {
+    animation-play-state: paused;
+}
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.tg-tool-link:focus-visible {
+    outline: 2px solid #1684C7;
+    outline-offset: 5px;
+    border-radius: 8px;
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tg-tool-link,
+    .tg-tool-link img {
+        transition: none;
+    }
+
+    .tg-tool-link:hover,
+    .tg-tool-link:hover img {
+        transform: none;
+    }
+
+}
+
+/* =========================================
+   CLICKABLE CONTACT CARDS
+========================================= */
+
+a.tg-contact-card {
+    display: flex;
+    align-items: center;
+    text-decoration: none !important;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tg-contact-card span {
+    color: #ffffff;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+a.tg-contact-card:hover {
+    background: rgba(22,132,199,0.08);
+    border-color: #1684C7;
+    transform: translateY(-4px);
+    box-shadow: 0 5px 25px rgba(22,132,199,0.15);
+}
+
+.tg-contact-card:hover span {
+    color: #1684C7;
+}
+
+.tg-contact-card:hover .tg-contact-icon {
+    background: #1684C7;
+    color: #ffffff;
+}
+
+.tg-contact-icon {
+    transition: all 0.3s ease;
+}
+
+a.tg-contact-card:focus-visible {
+    outline: 2px solid #1684C7;
+    outline-offset: 4px;
+}

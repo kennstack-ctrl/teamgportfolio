@@ -71,7 +71,7 @@ $members = [
     <div class="team-heading">
         <p>THE PEOPLE BEHIND THE PROJECT</p>
         <h1>MEET TEAMGENE</h1>
-        <h2>FOUR MINDS. ONE TEAM.</h2>
+        <h2>FOUR HORSEMEN.</h2>
     </div>
 
     <div class="team-cards">

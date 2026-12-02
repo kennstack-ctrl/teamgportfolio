@@ -160,6 +160,105 @@ $projects = [
         </div>
     </section>
 
+<!-- =========================================
+     TECHNOLOGIES AND TOOLS
+========================================= -->
+
+<section class="tg-home-tools">
+
+    <div class="tg-home-tools-heading">
+
+        <p class="tg-home-tools-eyebrow">
+            TECHNOLOGIES &amp; TOOLS
+        </p>
+
+        <h2>THE TOOLS BEHIND <span>OUR WORK.</span></h2>
+
+        <p class="tg-home-tools-description">
+            The technologies we use to turn ideas
+            into meaningful digital experiences.
+        </p>
+
+    </div>
+
+    <?php
+    $tg_tools = array(
+        array(
+            'HTML',
+            'html5/html5-original.svg',
+            'https://developer.mozilla.org/en-US/docs/Web/HTML'
+        ),
+        array(
+            'CSS',
+            'css3/css3-original.svg',
+            'https://developer.mozilla.org/en-US/docs/Web/CSS'
+        ),
+        array(
+            'JavaScript',
+            'javascript/javascript-original.svg',
+            'https://developer.mozilla.org/en-US/docs/Web/JavaScript'
+        ),
+        array(
+            'PHP',
+            'php/php-original.svg',
+            'https://www.php.net/'
+        ),
+        array(
+            'WordPress',
+            'wordpress/wordpress-original.svg',
+            'https://wordpress.org/'
+        ),
+        array(
+            'VS Code',
+            'vscode/vscode-original.svg',
+            'https://code.visualstudio.com/'
+        )
+    );
+    ?>
+
+    <div class="tg-tools-slider">
+
+        <div class="tg-tools-track">
+
+            <?php for ($i = 0; $i < 2; $i++) : ?>
+
+                <div class="tg-tools-group"
+                    <?php if ($i === 1) echo 'aria-hidden="true"'; ?>>
+
+                    <?php foreach ($tg_tools as $tool) : ?>
+
+                        <a class="tg-home-tool tg-tool-link"
+                           href="<?php echo esc_url($tool[2]); ?>"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           title="<?php echo esc_attr('Learn more about ' . $tool[0]); ?>"
+                           <?php if ($i === 1) echo 'tabindex="-1"'; ?>>
+
+                            <img
+                                src="<?php echo esc_url(
+                                    'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/' . $tool[1]
+                                ); ?>"
+                                alt=""
+                            >
+
+                            <span>
+                                <?php echo esc_html($tool[0]); ?>
+                            </span>
+
+                        </a>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+            <?php endfor; ?>
+
+        </div>
+
+    </div>
+
+</section>
+
 </main>
 <footer class="portfolio-footer">
     <p>
