@@ -1937,6 +1937,93 @@ body.teamgene-contact-page .tg-contact > section {
 }
 
 
+
+/* =========================================
+   CONTACT FORM NOTIFICATIONS
+========================================= */
+
+.tg-contact-success {
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #4ade80;
+    padding: 15px 18px;
+    border-radius: 6px;
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.tg-contact-error {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #f87171;
+    padding: 15px 18px;
+    border-radius: 6px;
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* SUBMIT BUTTON LOADING STATE */
+
+.tg-contact-submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.tg-contact-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* LOADING SPINNER */
+
+.tg-contact-spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: tg-contact-spin 0.8s linear infinite;
+}
+
+@keyframes tg-contact-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+/* =========================================
+   CONTACT FORM AUTOFILL FIX
+========================================= */
+
+.tg-contact-form input:-webkit-autofill,
+.tg-contact-form input:-webkit-autofill:hover,
+.tg-contact-form input:-webkit-autofill:focus,
+.tg-contact-form input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #111219 inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff;
+}
+
+/* Maintain dark input appearance */
+
+.tg-contact-form input,
+.tg-contact-form textarea {
+    color-scheme: dark;
+}
+
+
+
 /* =========================================
    BOTTOM CALL TO ACTION
 ========================================= */
