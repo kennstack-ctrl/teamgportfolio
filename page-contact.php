@@ -346,153 +346,90 @@ if (
             </p>
 
 
-            <form class="tg-contact-form"
-                  id="tg-contact-form"
-                  method="POST"
-                  action="<?php echo esc_url(get_permalink()); ?>#tg-contact-form">
+           <form class="tg-contact-form"
+      id="tg-contact-form"
+      method="POST"
+      action="https://formspree.io/f/mpprzzvp">
 
+    <input type="text"
+           name="_gotcha"
+           style="display:none"
+           tabindex="-1"
+           autocomplete="off">
 
-                <!-- SECURITY VERIFICATION -->
+    <div class="tg-contact-form-row">
 
-                <?php wp_nonce_field(
-                    'tg_contact_action',
-                    'tg_contact_nonce'
-                ); ?>
+        <div class="tg-contact-field">
+            <label for="contact-name">
+                Your Name
+            </label>
 
-                <input type="hidden"
-                       name="tg_contact_submit"
-                       value="1">
+            <input type="text"
+                   id="contact-name"
+                   name="name"
+                   placeholder="Enter your name"
+                   autocomplete="name"
+                   maxlength="100"
+                   required>
+        </div>
 
+        <div class="tg-contact-field">
+            <label for="contact-email">
+                Email Address
+            </label>
 
-                <!-- BASIC SPAM PROTECTION -->
+            <input type="email"
+                   id="contact-email"
+                   name="email"
+                   placeholder="Enter your email"
+                   autocomplete="email"
+                   maxlength="254"
+                   required>
+        </div>
 
-                <div hidden aria-hidden="true">
+    </div>
 
-                    <label for="contact-website">
-                        Leave this field empty
-                    </label>
+    <div class="tg-contact-field">
 
-                    <input type="text"
-                           id="contact-website"
-                           name="tg_website"
-                           tabindex="-1"
-                           autocomplete="off">
+        <label for="contact-subject">
+            Subject
+        </label>
 
-                </div>
+        <input type="text"
+               id="contact-subject"
+               name="subject"
+               placeholder="What is your message about?"
+               maxlength="200"
+               required>
 
+    </div>
 
-                <!-- NAME AND EMAIL ROW -->
+    <div class="tg-contact-field">
 
-                <div class="tg-contact-form-row">
+        <label for="contact-message">
+            Your Message
+        </label>
 
+        <textarea id="contact-message"
+                  name="message"
+                  rows="6"
+                  maxlength="5000"
+                  placeholder="Tell us what's on your mind..."
+                  required></textarea>
 
-                    <!-- YOUR NAME -->
+    </div>
 
-                    <div class="tg-contact-field">
+    <button type="submit"
+            class="tg-contact-submit">
+        Send Message &rarr;
+    </button>
 
-                        <label for="contact-name">
-                            Your Name
-                        </label>
-                    <input type="text"
-                        id="contact-name"
-                        name="tg_name"
-                        placeholder="Enter your name"
-                        value="<?php echo esc_attr($tg_contact_name); ?>"
-                        autocomplete="name"
-                        maxlength="100"
-                        required>
+    <p id="tg-contact-status"
+       role="status"
+       aria-live="polite"
+       hidden></p>
 
-                    </div>
-
-
-                    <!-- EMAIL ADDRESS -->
-
-                    <div class="tg-contact-field">
-
-                        <label for="contact-email">
-                            Email Address
-                        </label>
-
-                        <input type="email"
-                               id="contact-email"
-                               name="tg_email"
-                               placeholder="Enter your email"
-                               value="<?php echo esc_attr($tg_contact_email ?? ''); ?>"
-                               autocomplete="email"
-                               maxlength="254"
-                               required>
-
-                    </div>
-
-                </div>
-
-
-                <!-- SUBJECT -->
-
-                <div class="tg-contact-field">
-
-                    <label for="contact-subject">
-                        Subject
-                    </label>
-
-                    <input type="text"
-                           id="contact-subject"
-                           name="tg_subject"
-                           placeholder="What is your message about?"
-                           value="<?php echo esc_attr($subject ?? ''); ?>"
-                           maxlength="200"
-                           required>
-
-                </div>
-
-
-                <!-- YOUR MESSAGE -->
-
-                <div class="tg-contact-field">
-
-                    <label for="contact-message">
-                        Your Message
-                    </label>
-
-                    <textarea id="contact-message"
-                              name="tg_message"
-                              rows="6"
-                              maxlength="5000"
-                              placeholder="Tell us what's on your mind..."
-                              required><?php echo esc_textarea($message ?? ''); ?></textarea>
-
-                </div>
-
-
-                <!-- SEND MESSAGE BUTTON -->
-
-                <button type="submit"
-                        class="tg-contact-submit">
-
-                    Send Message &rarr;
-
-                </button>
-
-
-                <!-- SUCCESS OR ERROR NOTIFICATION -->
-
-                <?php if (!empty($contact_status)) : ?>
-
-                    <p id="tg-contact-status"
-                       class="<?php echo $contact_success
-                           ? 'tg-contact-success'
-                           : 'tg-contact-error'; ?>"
-                       role="status"
-                       aria-live="polite">
-
-                        <?php echo esc_html($contact_status); ?>
-
-                    </p>
-
-                <?php endif; ?>
-
-
-            </form>
+</form>
 
         </div>
 
@@ -560,7 +497,6 @@ if (
 ========================================= -->
 
 <script>
-
 document.addEventListener('DOMContentLoaded', function () {
 
     const form = document.getElementById('tg-contact-form');
@@ -568,8 +504,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!form) return;
 
     const submitButton = form.querySelector('.tg-contact-submit');
+    const status = document.getElementById('tg-contact-status');
 
-    form.addEventListener('submit', function () {
+    form.addEventListener('submit', async function (event) {
+
+        event.preventDefault();
 
         submitButton.disabled = true;
 
@@ -578,20 +517,57 @@ document.addEventListener('DOMContentLoaded', function () {
             Sending Message...
         `;
 
-    });
+        status.hidden = true;
 
-    window.addEventListener('pageshow', function () {
+        try {
 
-        submitButton.disabled = false;
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
 
-        submitButton.innerHTML = 'Send Message &rarr;';
+            if (response.ok) {
+
+                status.className = 'tg-contact-success';
+
+                status.textContent =
+                    'Thank you! Your message has been sent successfully.';
+
+                form.reset();
+
+            } else {
+
+                status.className = 'tg-contact-error';
+
+                status.textContent =
+                    'Unable to send your message. Please try again.';
+
+            }
+
+        } catch (error) {
+
+            status.className = 'tg-contact-error';
+
+            status.textContent =
+                'Connection error. Please try again later.';
+
+        } finally {
+
+            status.hidden = false;
+
+            submitButton.disabled = false;
+
+            submitButton.innerHTML = 'Send Message &rarr;';
+
+        }
 
     });
 
 });
-
 </script>
-
 
 <?php wp_footer(); ?>
 

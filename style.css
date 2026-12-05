@@ -2936,3 +2936,28 @@ a.tg-contact-card:focus-visible {
 .tg-blue {
     color: #1684C7;
 }
+
+.tg-contact-success {
+    padding: 15px;
+    margin-top: 15px;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid #22c55e;
+    color: #4ade80;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.tg-contact-error {
+    padding: 15px;
+    margin-top: 15px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid #ef4444;
+    color: #f87171;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.tg-contact-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
