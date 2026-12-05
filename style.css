@@ -2696,7 +2696,11 @@ Pause animation when hovered
     position: relative;
     width: 100%;
     overflow: hidden;
-    padding: 30px 0;
+    padding: 12px 0;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
     background: #11131a;
     border-top: 1px solid rgba(22,132,199,0.2);
     border-bottom: 1px solid rgba(22,132,199,0.2);
@@ -2715,23 +2719,24 @@ Pause animation when hovered
     justify-content: space-around;
     flex-shrink: 0;
     min-width: 100vw;
-    gap: 45px;
-    padding-right: 45px;
+    gap: 30px;
+    padding-right: 30px;
     box-sizing: border-box;
 }
 
 .tg-marquee-group span {
     font-family: Arial, sans-serif;
-    font-size: clamp(28px, 4vw, 65px);
+    font-size: clamp(18px, 2.5vw, 36px);
     font-weight: 900;
-    letter-spacing: 4px;
+    line-height: 1;
+    letter-spacing: 3px;
     white-space: nowrap;
     color: transparent;
     -webkit-text-stroke: 1px #1684C7;
 }
 
 .tg-marquee-group .tg-marquee-star {
-    font-size: 30px;
+    font-size: 18px;
     color: #1684C7;
     -webkit-text-stroke: 0;
 }
@@ -2926,4 +2931,8 @@ a.tg-contact-card:hover {
 a.tg-contact-card:focus-visible {
     outline: 2px solid #1684C7;
     outline-offset: 4px;
+}
+
+.tg-blue {
+    color: #1684C7;
 }

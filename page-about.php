@@ -76,11 +76,11 @@
         <div class="tg-about-intro-text">
 
             <p>
-                TeamGene is a group of aspiring technology professionals brought together by a shared passion for innovation, creativity and problem-solving. We believe that technology is more than just writing code — it is about creating meaningful experiences, addressing real-world challenges and turning ideas into practical solutions.
+                TeamGene is a group of students brought together by a shared passion for innovation, creativity and problem-solving. We believe that technology is more than just writing code — it is about creating meaningful experiences, addressing real-world challenges and turning ideas into practical solutions.
             </p>
 
             <p>
-                With diverse skills, perspectives and individual strengths, we work collaboratively to develop functional, reliable and user-focused digital solutions. We value open communication, teamwork and creative thinking, recognising that great ideas often come from combining different perspectives, each member plays an important role in achieving our shared goals.
+                With skills, perspectives and individual strengths, we work collaboratively to develop functional, reliable and user-focused digital solutions. We value open communication, teamwork and creative thinking, recognising that great ideas often come from combining different perspectives, each member plays an important role in achieving our shared goals.
             </p>
            
             <p>

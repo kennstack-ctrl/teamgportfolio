@@ -9,9 +9,9 @@ $contact_status = '';
 $contact_success = false;
 
 $tg_contact_name = '';
-$email = '';
-$subject = '';
-$message = '';
+$tg_contact_email = '';
+$tg_contact_subject = '';
+$tg_contact_message = '';
 
 if (
     $_SERVER['REQUEST_METHOD'] === 'GET' &&
@@ -105,6 +105,7 @@ if (
 
             $headers = array(
                 'Content-Type: text/plain; charset=UTF-8',
+                'From: TeamGene Portfolio <kentzy09@gmail.com>',
                 'Reply-To: ' . $email
             );
 
@@ -284,27 +285,22 @@ if (
                 </a>
 
 
-                <!-- LOCATION -->
-
+               <!-- LOCATION -->
                 <a class="tg-contact-card"
-                   href="https://www.google.com/maps/search/?api=1&amp;query=Philippines"
+                   href="https://www.google.com/maps/search/?api=1&amp;query=Opol+Misamis+Oriental+Philippines"
                    target="_blank"
                    rel="noopener noreferrer">
 
                     <div class="tg-contact-icon">
-                        &#9678;
+                            &#9678;
                     </div>
 
                     <div>
-
-                        <h3>LOCATION</h3>
-
-                        <span>Philippines</span>
-
+                    <h3>LOCATION</h3>
+                    <span>Opol, Misamis Oriental, Philippines</span>
                     </div>
 
                 </a>
-
 
                 <!-- GITHUB -->
 
@@ -397,14 +393,14 @@ if (
                         <label for="contact-name">
                             Your Name
                         </label>
-
-                       <input type="text"
-       id="contact-name"
-       name="name"
-       placeholder="Enter your name"
-       value=""
-       autocomplete="off"
-       required>
+                    <input type="text"
+                        id="contact-name"
+                        name="tg_name"
+                        placeholder="Enter your name"
+                        value="<?php echo esc_attr($tg_contact_name); ?>"
+                        autocomplete="name"
+                        maxlength="100"
+                        required>
 
                     </div>
 
@@ -421,7 +417,7 @@ if (
                                id="contact-email"
                                name="tg_email"
                                placeholder="Enter your email"
-                               value="<?php echo esc_attr($email ?? ''); ?>"
+                               value="<?php echo esc_attr($tg_contact_email ?? ''); ?>"
                                autocomplete="email"
                                maxlength="254"
                                required>
