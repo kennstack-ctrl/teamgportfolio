@@ -7,7 +7,7 @@
 
 $members = [
     [
-        'name' => 'Member One',
+        'name' => 'Rayver Jay Jamis',
         'role' => 'Project Manager',
         'image' => 'm1.png',
         'slug' => 'member-one',
@@ -15,7 +15,7 @@ $members = [
         'dark_color' => '#1684C7'
     ],
     [
-        'name' => 'Member Two',
+        'name' => 'Clint Raven Tayanes',
         'role' => 'Technical Writer',
         'image' => 'm2.png',
         'slug' => 'member-two',
@@ -23,7 +23,7 @@ $members = [
         'dark_color' => '#1684C7'
     ],
     [
-        'name' => 'Member Three',
+        'name' => 'Kenan Bokingo',
         'role' => 'System Analyst',
         'image' => 'm3.png',
         'slug' => 'member-three',
@@ -31,7 +31,7 @@ $members = [
         'dark_color' => '#1684C7'
     ],
     [
-        'name' => 'Member Four',
+        'name' => 'Jose Gabriel Bonalos',
         'role' => 'Programmer',
         'image' => 'm4.png',
         'slug' => 'member-four',
@@ -57,21 +57,41 @@ $members = [
         TEAM<span>GENE</span>
     </a>
 
-    <nav class="portfolio-nav" aria-label="Main navigation">
-        <a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
-        <a href="<?php echo esc_url(home_url('/about/')); ?>">About</a>
-        <a href="<?php echo esc_url(home_url('/team/')); ?>">Team</a>
-        <a href="<?php echo esc_url(home_url('/projects/')); ?>">Projects</a>
-        <a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a>
-    </nav>
+   <nav class="portfolio-nav" aria-label="Main navigation">
+
+    <a class="<?php echo is_front_page() ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/')); ?>">
+        Home
+    </a>
+
+    <a class="<?php echo is_page('about') ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/about/')); ?>">
+        About
+    </a>
+
+    <a class="<?php echo is_page('team') ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/team/')); ?>">
+        Team
+    </a>
+
+    <a class="<?php echo is_page('projects') ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/projects/')); ?>">
+        Projects
+    </a>
+
+    <a class="<?php echo is_page('contact') ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/contact/')); ?>">
+        Contact
+    </a>
+
+</nav>
 </header>
 
 <main class="team-showcase">
 
     <div class="team-heading">
         <p>THE PEOPLE BEHIND THE PROJECT</p>
-        <h1>MEET TEAM<span class="tg-blue">GENE</span></h1>
-        <h2>FOUR HORSEMEN.</h2>
+        <h1>MEET THE FOUR <span class="tg-blue">HORSEMEN.</span></h1>
     </div>
 
     <div class="team-cards">
@@ -113,6 +133,39 @@ $members = [
     </div>
 
 </main>
+
+ <!-- INFINITE SCROLLING TEXT -->
+
+<section class="tg-marquee" aria-label="Create, innovate, collaborate and develop">
+
+    <div class="tg-marquee-track" aria-hidden="true">
+
+        <div class="tg-marquee-group">
+            <span>CREATE</span>
+            <span class="tg-marquee-star">✦</span>
+            <span>INNOVATE</span>
+            <span class="tg-marquee-star">✦</span>
+            <span>COLLABORATE</span>
+            <span class="tg-marquee-star">✦</span>
+            <span>DEVELOP</span>
+            <span class="tg-marquee-star">✦</span>
+        </div>
+
+        <div class="tg-marquee-group">
+            <span>CREATE</span>
+            <span class="tg-marquee-star">✦</span>
+            <span>INNOVATE</span>
+            <span class="tg-marquee-star">✦</span>
+            <span>COLLABORATE</span>
+            <span class="tg-marquee-star">✦</span>
+            <span>DEVELOP</span>
+            <span class="tg-marquee-star">✦</span>
+        </div>
+
+    </div>
+
+</section>
+
 
 <footer class="portfolio-footer">
     <p>

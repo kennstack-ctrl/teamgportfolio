@@ -39,12 +39,33 @@ $projects = [
     </a>
 
     <nav class="portfolio-nav" aria-label="Main navigation">
-        <a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
-        <a href="<?php echo esc_url(home_url('/about/')); ?>">About</a>
-        <a href="<?php echo esc_url(home_url('/team/')); ?>">Team</a>
-        <a href="<?php echo esc_url(home_url('/projects/')); ?>">Projects</a>
-        <a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a>
-    </nav>
+
+    <a class="<?php echo is_front_page() ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/')); ?>">
+        Home
+    </a>
+
+    <a class="<?php echo is_page('about') ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/about/')); ?>">
+        About
+    </a>
+
+    <a class="<?php echo is_page('team') ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/team/')); ?>">
+        Team
+    </a>
+
+    <a class="<?php echo is_page('projects') ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/projects/')); ?>">
+        Projects
+    </a>
+
+    <a class="<?php echo is_page('contact') ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/contact/')); ?>">
+        Contact
+    </a>
+
+</nav>
 </header>
 
 

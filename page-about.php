@@ -25,15 +25,34 @@
         TEAM<span>GENE</span>
     </a>
 
-    <nav class="portfolio-nav" aria-label="Main navigation">
-        <a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
-        <a class="active" aria-current="page"
-           href="<?php echo esc_url(home_url('/about/')); ?>">About</a>
-        <a href="<?php echo esc_url(home_url('/team/')); ?>">Team</a>
-        <a href="<?php echo esc_url(home_url('/projects/')); ?>">Projects</a>
-        <a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a>
-    </nav>
+  <nav class="portfolio-nav" aria-label="Main navigation">
 
+    <a class="<?php echo is_front_page() ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/')); ?>">
+        Home
+    </a>
+
+    <a class="<?php echo is_page('about') ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/about/')); ?>">
+        About
+    </a>
+
+    <a class="<?php echo is_page('team') ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/team/')); ?>">
+        Team
+    </a>
+
+    <a class="<?php echo is_page('projects') ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/projects/')); ?>">
+        Projects
+    </a>
+
+    <a class="<?php echo is_page('contact') ? 'active' : ''; ?>"
+       href="<?php echo esc_url(home_url('/contact/')); ?>">
+        Contact
+    </a>
+
+</nav>
 </header>
 
 <main class="tg-about">
@@ -112,37 +131,40 @@
         </p>
 
     </div>
+<div class="tg-photo-gallery">
 
-    <div class="tg-masonry-gallery">
+    <!-- LEFT COLUMN -->
+    <div class="tg-gallery-column">
 
-        <?php
-        $gallery_photos = [
-            'photo-1.jpg',
-            'photo-2.jpg',
-            'photo-4.jpg',
-            'photo-6.jpg',
-            'photo-7.jpg'
-        ];
+        <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/images/pic1.jpg'); ?>" 
+             alt="TeamGene">
 
-        foreach ($gallery_photos as $index => $photo) :
-        ?>
-
-            <figure class="tg-masonry-item photo-<?php echo $index + 1; ?>">
-
-                <img
-                    src="<?php echo esc_url(
-                        get_stylesheet_directory_uri() .
-                        '/assets/images/' . $photo
-                    ); ?>"
-                    alt="TeamGene gallery photo <?php echo $index + 1; ?>"
-                    loading="lazy"
-                >
-
-            </figure>
-
-        <?php endforeach; ?>
+        <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/images/pic2.jpg'); ?>" 
+             alt="TeamGene">
 
     </div>
+
+    <!-- CENTER COLUMN -->
+    <div class="tg-gallery-column tg-gallery-center">
+
+        <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/images/pic3.jpg'); ?>" 
+             alt="TeamGene">
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="tg-gallery-column">
+
+        <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/images/pic4.jpg'); ?>" 
+             alt="TeamGene">
+
+        <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/images/pic5.jpg'); ?>" 
+             alt="TeamGene">
+
+    </div>
+
+</div>
+</div>
 
 </section>
 
