@@ -7,17 +7,8 @@
 
 
 
-/* ADD YOUR PROJECTS HERE */
-$projects = [
-    [
-        'number' => '01',
-        'title' => 'Our First Project',
-        'category' => 'Web Development',
-        'description' => 'A collaborative project created by TeamGene, combining design, development and problem-solving skills.',
-        'image' => 'project1.jpg',
-        'link' => ''
-    ]
-];
+
+
 ?>
 
 
@@ -93,93 +84,715 @@ $projects = [
         </div>
     </section>
 
-    <!-- PROJECT CARDS -->
-    <section class="projects-section">
-        <div class="projects-container">
+ <!-- FEATURED WORK -->
+<section class="tg-featured-work">
 
-            <div class="projects-section-heading">
-                <div>
-                    <p class="projects-eyebrow">WHAT WE CREATE</p>
-                    <h2>Featured Work</h2>
-                </div>
-            </div>
+    <h2>Featured Work</h2>
 
-            <div class="projects-grid">
+    <p class="tg-featured-caption">
+        Explore our collaborative projects that showcase our
+        technical knowledge, creativity, teamwork and commitment
+        to continuous learning.
+    </p>
 
-                <?php foreach ($projects as $project) : ?>
+    <?php
+    $featured_projects = [
+        [
+            'number' => '01',
+            'title' => 'Project One',
+            'category' => 'Capstone Project',
 
-                    <article class="project-card">
+           'images' => [
+                '/assets/images/project-4.png',
+                '/assets/images/project-5.jpg',
+                '/assets/images/project-6.png'
+            ],
 
-                        <div class="project-image">
+            'description' => 'Logistics Management System, Real-Time Truck Monitoring; GPS Tracking, Cargo Monitoring,  Payroll Management, and Delivery',
 
-                            <?php
-                            $image_path = get_stylesheet_directory()
-                                . '/assets/images/'
-                                . $project['image'];
+            'details' => 'The Logistics Management System is a web-based application designed to streamline deliveries, shipment tracking, inventory and transportation management while improving operational efficiency and decision-making.',
 
-                            if (file_exists($image_path)) :
-                            ?>
+            'technologies' => [
+            'HTML5',
+            'CSS3',
+            'JavaScript',
+            'PHP',
+            'MySQL',
+            'Bootstrap',
+            'AJAX',
+            'Chart.js',
+            'Visual Studio Code',
+            'Git',
+            'GitHub',
+            'Laragon',
+            'phpMyAdmin'
+        ]
+        ],
+        [
+            'number' => '02',
+            'title' => 'Project Two',
+            'category' => 'Portfolio Project',
 
-                                <img
-                                    src="<?php echo esc_url(
-                                        get_stylesheet_directory_uri()
-                                        . '/assets/images/'
-                                        . $project['image']
-                                    ); ?>"
-                                    alt="<?php echo esc_attr($project['title']); ?>"
-                                >
+            'images' => [
+                '/assets/images/project-1.png',
+                '/assets/images/project-2.png',
+                '/assets/images/project-3.png'
+            ],
 
-                            <?php else : ?>
+            'description' => 'The TeamGene Portfolio is a collaborative website showcasing our teams identity, individual skills, achievements and completed projects through a modern and interactive digital platform.',
 
-                                <div class="project-placeholder">
-                                    <span>TEAMGENE</span>
-                                    <strong><?php echo esc_html($project['number']); ?></strong>
-                                </div>
+            'details' => 'Built with WordPress and modern web technologies, the portfolio features responsive layouts, member profiles, animations and interactive galleries, deployed through GitHub and Render.',
 
-                            <?php endif; ?>
+            'technologies' => [
+                'HTML5',
+                'CSS3',
+                'JavaScript',
+                'PHP',
+                'MySQL',
+                'WordPress',
+                'Visual Studio Code',
+                'Laragon',
+                'HeidiSQL',
+                'Git',
+                'GitHub',
+                'Simply Static',
+                'Render'
+            ]
+        ]
+    ];
+    ?>
 
-                        </div>
 
-                        <div class="project-details">
+    <!-- FEATURED PROJECT CARDS -->
 
-                            <div class="project-meta">
-                                <span><?php echo esc_html($project['number']); ?></span>
-                                <span><?php echo esc_html($project['category']); ?></span>
-                            </div>
+    <div class="tg-featured-grid">
 
-                            <h3>
-                                <?php echo esc_html($project['title']); ?>
-                            </h3>
+        <?php foreach ($featured_projects as $project) : ?>
 
-                            <p>
-                                <?php echo esc_html($project['description']); ?>
-                            </p>
+            <button
+                type="button"
+                class="tg-work-card"
+                data-tg-open="tg-project-<?php echo esc_attr($project['number']); ?>"
+                aria-haspopup="dialog"
+            >
 
-                            <?php if (!empty($project['link'])) : ?>
-                                <a
-                                    href="<?php echo esc_url($project['link']); ?>"
-                                    class="project-link"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    View Project <span>↗</span>
-                                </a>
-                            <?php else : ?>
-                                <span class="project-link project-link-disabled">
-                                    Project Preview <span>↗</span>
-                                </span>
-                            <?php endif; ?>
+                <span class="tg-work-cover">
 
-                        </div>
+                    <span class="tg-work-brand">
+                        TEAMGENE
+                    </span>
 
-                    </article>
+                    <span class="tg-work-number">
+
+                        <?php echo esc_html($project['number']); ?>
+
+                    </span>
+
+                </span>
+
+                <span class="tg-work-content">
+
+                    <span class="tg-work-meta">
+
+                        <span>
+
+                            <?php echo esc_html($project['number']); ?>
+
+                        </span>
+
+                        <span>
+
+                            <?php echo esc_html($project['category']); ?>
+
+                        </span>
+
+                    </span>
+
+                    <span class="tg-work-title">
+
+                        <?php echo esc_html($project['title']); ?>
+
+                    </span>
+
+                    <span class="tg-work-description">
+
+                        <?php echo esc_html($project['description']); ?>
+
+                    </span>
+
+                    <span class="tg-work-preview">
+
+                        Project Preview ↗
+
+                    </span>
+
+                </span>
+
+            </button>
+
+        <?php endforeach; ?>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECT MODALS -->
+
+<?php foreach ($featured_projects as $project) : ?>
+
+    <dialog
+        class="tg-work-modal"
+        id="tg-project-<?php echo esc_attr($project['number']); ?>"
+        aria-labelledby="tg-title-<?php echo esc_attr($project['number']); ?>"
+    >
+
+        <div class="tg-modal-body">
+
+            <!-- CLOSE BUTTON -->
+
+            <button
+                type="button"
+                class="tg-modal-close"
+                aria-label="Close project preview"
+            >
+                &times;
+            </button>
+
+
+            <!-- THREE PHOTO GALLERY -->
+
+            <div class="tg-project-gallery">
+
+                <?php foreach ($project['images'] as $index => $image) : ?>
+
+                    <button
+                        type="button"
+                        class="tg-project-photo"
+                        aria-haspopup="dialog"
+                        aria-label="Enlarge photo <?php echo esc_attr($index + 1); ?>"
+                    >
+
+                        <img
+                            src="<?php echo esc_url(get_stylesheet_directory_uri() . $image); ?>"
+                            alt="<?php echo esc_attr($project['title'] . ' screenshot ' . ($index + 1)); ?>"
+                        >
+
+                        <span class="tg-photo-expand" aria-hidden="true">
+
+                            ＋
+
+                        </span>
+
+                    </button>
 
                 <?php endforeach; ?>
 
             </div>
 
+
+            <!-- PROJECT DETAILS -->
+
+            <div class="tg-modal-content">
+
+                <span class="tg-modal-category">
+
+                    <?php echo esc_html($project['category']); ?>
+
+                </span>
+
+                <h2 id="tg-title-<?php echo esc_attr($project['number']); ?>">
+
+                    <?php echo esc_html($project['title']); ?>
+
+                </h2>
+
+                <h3>Project Overview</h3>
+
+                <p>
+
+                    <?php echo esc_html($project['description']); ?>
+
+                </p>
+
+                <h3>Project Details</h3>
+
+                <p>
+
+                    <?php echo esc_html($project['details']); ?>
+
+                </p>
+
+                <h3>Technologies Used</h3>
+
+                <div class="tg-modal-technologies">
+
+                    <?php foreach ($project['technologies'] as $technology) : ?>
+
+                        <span>
+
+                            <?php echo esc_html($technology); ?>
+
+                        </span>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+            </div>
+
         </div>
-    </section>
+
+    </dialog>
+
+<?php endforeach; ?>
+
+
+<!-- EXPANDED IMAGE LIGHTBOX -->
+
+<dialog
+    id="tg-project-lightbox"
+    class="tg-project-lightbox"
+    aria-label="Expanded project picture"
+>
+
+    <button
+        type="button"
+        class="tg-lightbox-close"
+        aria-label="Close expanded picture"
+        autofocus
+    >
+        &times;
+    </button>
+
+    <img
+        id="tg-lightbox-image"
+        alt="Expanded project picture"
+    >
+
+</dialog>
+
+
+<!-- PROJECT MODAL AND IMAGE LIGHTBOX JAVASCRIPT -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const projectCards = document.querySelectorAll('.tg-work-card');
+    const projectModals = document.querySelectorAll('.tg-work-modal');
+    const projectPhotos = document.querySelectorAll('.tg-project-photo');
+
+    const lightbox = document.getElementById('tg-project-lightbox');
+    const lightboxImage = document.getElementById('tg-lightbox-image');
+    const lightboxClose = lightbox.querySelector('.tg-lightbox-close');
+
+    let selectedPhoto = null;
+
+
+    // OPEN PROJECT MODAL
+
+    projectCards.forEach(function (card) {
+
+        card.addEventListener('click', function () {
+
+            const modalId = card.dataset.tgOpen;
+            const modal = document.getElementById(modalId);
+
+            if (modal && !modal.open) {
+
+                modal.showModal();
+
+            }
+
+        });
+
+    });
+
+
+    // CLOSE PROJECT MODAL
+
+    projectModals.forEach(function (modal) {
+
+        const closeButton = modal.querySelector('.tg-modal-close');
+
+        closeButton.addEventListener('click', function () {
+
+            modal.close();
+
+        });
+
+        modal.addEventListener('click', function (event) {
+
+            if (event.target === modal) {
+
+                modal.close();
+
+            }
+
+        });
+
+    });
+
+
+    // EXPAND PROJECT PICTURES
+
+    projectPhotos.forEach(function (photo) {
+
+        photo.addEventListener('click', function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            const image = photo.querySelector('img');
+
+            selectedPhoto = photo;
+
+            lightboxImage.src = image.currentSrc || image.src;
+            lightboxImage.alt = image.alt;
+
+            if (!lightbox.open) {
+
+                lightbox.showModal();
+
+            }
+
+        });
+
+    });
+
+
+    // CLOSE EXPANDED IMAGE
+
+    lightboxClose.addEventListener('click', function () {
+
+        lightbox.close();
+
+    });
+
+
+    // CLICK OUTSIDE TO CLOSE LIGHTBOX
+
+    lightbox.addEventListener('click', function (event) {
+
+        const rect = lightbox.getBoundingClientRect();
+
+        if (
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom
+        ) {
+
+            lightbox.close();
+
+        }
+
+    });
+
+
+    // PREVENT ESCAPE FROM CLOSING BOTH MODALS
+
+    lightbox.addEventListener('keydown', function (event) {
+
+        if (event.key === 'Escape') {
+
+            event.stopPropagation();
+
+        }
+
+    });
+
+
+    // RETURN TO ORIGINAL PROJECT MODAL
+
+    lightbox.addEventListener('close', function () {
+
+        lightboxImage.removeAttribute('src');
+
+        if (selectedPhoto) {
+
+            selectedPhoto.focus();
+
+        }
+
+    });
+
+});
+</script>
+
+
+<!-- PROJECT MODALS -->
+
+<?php foreach ($featured_projects as $project) : ?>
+
+    <dialog
+        class="tg-work-modal"
+        id="tg-project-<?php echo esc_attr($project['number']); ?>"
+        aria-labelledby="tg-title-<?php echo esc_attr($project['number']); ?>"
+    >
+
+        <div class="tg-modal-body">
+
+            <button
+                type="button"
+                class="tg-modal-close"
+                aria-label="Close project preview"
+            >
+                &times;
+            </button>
+
+
+            <!-- PROJECT PHOTO GALLERY -->
+
+            <div class="tg-project-gallery">
+
+                <?php foreach ($project['images'] as $index => $image) : ?>
+
+                    <button
+                        type="button"
+                        class="tg-project-photo"
+                        aria-haspopup="dialog"
+                        aria-label="Enlarge photo <?php echo esc_attr($index + 1); ?>"
+                    >
+
+                        <img
+                            src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/' . $image); ?>"
+                            alt="<?php echo esc_attr($project['title'] . ' screenshot ' . ($index + 1)); ?>"
+                        >
+
+                        <span class="tg-photo-expand" aria-hidden="true">
+                            ＋
+                        </span>
+
+                    </button>
+
+                <?php endforeach; ?>
+
+            </div>
+
+
+            <!-- PROJECT INFORMATION -->
+
+            <div class="tg-modal-content">
+
+                <span class="tg-modal-category">
+
+                    <?php echo esc_html($project['category']); ?>
+
+                </span>
+
+                <h2 id="tg-title-<?php echo esc_attr($project['number']); ?>">
+
+                    <?php echo esc_html($project['title']); ?>
+
+                </h2>
+
+                <h3>Project Overview</h3>
+
+                <p>
+
+                    <?php echo esc_html($project['description']); ?>
+
+                </p>
+
+                <h3>Project Details</h3>
+
+                <p>
+
+                    <?php echo esc_html($project['details']); ?>
+
+                </p>
+
+                <h3>Technologies Used</h3>
+
+                <div class="tg-modal-technologies">
+
+                    <?php foreach ($project['technologies'] as $technology) : ?>
+
+                        <span>
+
+                            <?php echo esc_html($technology); ?>
+
+                        </span>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+<?php endforeach; ?>
+
+
+<!-- FULLSCREEN IMAGE LIGHTBOX -->
+
+<dialog
+    id="tg-project-lightbox"
+    class="tg-project-lightbox"
+    aria-label="Expanded project picture"
+>
+
+    <button
+        type="button"
+        class="tg-lightbox-close"
+        aria-label="Close expanded picture"
+        autofocus
+    >
+        &times;
+    </button>
+
+    <img
+        id="tg-lightbox-image"
+        alt="Expanded project picture"
+    >
+
+</dialog>
+
+
+<!-- PROJECT MODAL AND LIGHTBOX SCRIPT -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const projectCards = document.querySelectorAll('.tg-work-card');
+    const projectModals = document.querySelectorAll('.tg-work-modal');
+    const projectPhotos = document.querySelectorAll('.tg-project-photo');
+
+    const lightbox = document.getElementById('tg-project-lightbox');
+    const lightboxImage = document.getElementById('tg-lightbox-image');
+    const lightboxClose = lightbox.querySelector('.tg-lightbox-close');
+
+    let selectedPhoto = null;
+
+
+    // OPEN PROJECT MODAL
+
+    projectCards.forEach(function (card) {
+
+        card.addEventListener('click', function () {
+
+            const modalId = card.dataset.tgOpen;
+            const modal = document.getElementById(modalId);
+
+            if (modal && !modal.open) {
+                modal.showModal();
+            }
+
+        });
+
+    });
+
+
+    // CLOSE PROJECT MODAL
+
+    projectModals.forEach(function (modal) {
+
+        const closeButton = modal.querySelector('.tg-modal-close');
+
+        closeButton.addEventListener('click', function () {
+
+            modal.close();
+
+        });
+
+        modal.addEventListener('click', function (event) {
+
+            if (event.target === modal) {
+                modal.close();
+            }
+
+        });
+
+    });
+
+
+    // EXPAND SELECTED PROJECT PHOTO
+
+    projectPhotos.forEach(function (photo) {
+
+        photo.addEventListener('click', function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            const image = photo.querySelector('img');
+
+            selectedPhoto = photo;
+
+            lightboxImage.src = image.currentSrc || image.src;
+            lightboxImage.alt = image.alt;
+
+            if (!lightbox.open) {
+                lightbox.showModal();
+            }
+
+        });
+
+    });
+
+
+    // CLOSE EXPANDED PHOTO
+
+    lightboxClose.addEventListener('click', function () {
+
+        lightbox.close();
+
+    });
+
+
+    // CLOSE LIGHTBOX WHEN CLICKING OUTSIDE
+
+    lightbox.addEventListener('click', function (event) {
+
+        const rect = lightbox.getBoundingClientRect();
+
+        if (
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom
+        ) {
+
+            lightbox.close();
+
+        }
+
+    });
+
+
+    // PREVENT ESCAPE FROM CLOSING BOTH MODALS
+
+    lightbox.addEventListener('keydown', function (event) {
+
+        if (event.key === 'Escape') {
+
+            event.stopPropagation();
+
+        }
+
+    });
+
+
+    // RETURN TO ORIGINAL PROJECT MODAL
+
+    lightbox.addEventListener('close', function () {
+
+        lightboxImage.removeAttribute('src');
+
+        if (selectedPhoto) {
+
+            selectedPhoto.focus();
+
+        }
+
+    });
+
+});
+</script>
 
 <!-- =========================================
      TECHNOLOGIES AND TOOLS

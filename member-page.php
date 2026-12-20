@@ -51,7 +51,7 @@ $members = [
                 'Taboc, Opol, Misamis Oriental'
             ],
             [
-                '2012 – 2017',
+                '2010 – 2017',
                 'Elementary Education',
                 'Opol Central School',
                 'Poblacion, Opol, Misamis Oriental'
@@ -134,10 +134,10 @@ $members = [
                 'Cogon, El Salvador, Misamis Oriental'
             ],
             [
-                '2012 – 2017',
+                '2010 – 2017',
                 'Elementary Education',
                 'Baluarte Elementary School',
-                'Baluarte, El Salvador, Misamis Oriental'
+                'Baluarte, Tagoloan, Misamis Oriental'
             ]
         ],
 
@@ -216,7 +216,7 @@ $members = [
                 'Taboc, Opol, Misamis Oriental'
             ],
             [
-                '2012 – 2017',
+                '2010 – 2017',
                 'Elementary Education',
                 'Opol Central School',
                 'Poblacion, Opol, Misamis Oriental'
@@ -241,7 +241,7 @@ $members = [
             'personal-4.jpg'
         ],
 
-        'quote' => 'KUNG KAYA NG IBA, IPAGAWA MO SA KANILA;>',
+        'quote' => 'At the end of the day, its night;>',
 
         'skills' => [
             'Systems Analysis',
@@ -300,7 +300,7 @@ $members = [
                 'Taboc, Opol, Misamis Oriental'
             ],
             [
-                '2012 – 2017',
+                '2010 – 2017',
                 'Elementary Education',
                 'SDA Elementary School',
                 'Poblacion, Opol, Misamis Oriental'
@@ -2062,7 +2062,7 @@ body.tg-animations-ready .member-portfolio .tg-reveal:focus-within {
                            target="_blank"
                            rel="noopener noreferrer">
 
-                            <?php echo esc_html($member['name']); ?> &nearr;
+                            <?php echo esc_html($member['name']); ?>
 
                         </a>
 

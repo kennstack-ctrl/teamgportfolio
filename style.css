@@ -3635,3 +3635,688 @@ body:has(.team-showcase)
         aspect-ratio: 3 / 4;
     }
 }
+
+/* =====================================
+   FEATURED WORK
+===================================== */
+
+.tg-featured-work {
+    padding: 60px 5%;
+}
+
+.tg-featured-work > h2 {
+    color: #ffffff;
+    font-size: clamp(32px, 4vw, 56px);
+    margin-bottom: 50px;
+}
+
+.tg-featured-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1120px;
+}
+
+/* Project Card */
+
+.tg-work-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    font: inherit;
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        #102c40,
+        #151820
+    );
+    border: 1px solid rgba(22, 132, 199, 0.2);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Smooth hover */
+
+.tg-work-card:hover {
+    transform: translateY(-6px);
+    border-color: #1684c7;
+    box-shadow: 0 12px 30px rgba(22, 132, 199, 0.15);
+}
+
+.tg-work-card:focus-visible {
+    outline: 2px solid #65b5e8;
+    outline-offset: 4px;
+}
+
+.tg-work-card::before,
+.tg-work-card::after {
+    content: none;
+}
+
+/* Blue Project Cover */
+
+.tg-work-cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 260px;
+    width: 100%;
+    gap: 25px;
+    background: linear-gradient(
+        135deg,
+        #0c344b,
+        #1684c7
+    );
+}
+
+.tg-work-brand {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: #ffffff;
+}
+
+.tg-work-number {
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 90px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+/* Project Information */
+
+.tg-work-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 18px;
+    padding: 30px;
+}
+
+.tg-work-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #1684c7;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.tg-work-title {
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.tg-work-description {
+    color: #b8c5d3;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.tg-work-preview {
+    color: #65b5e8;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: auto;
+    padding-top: 12px;
+    transition: transform 0.3s ease;
+}
+
+.tg-work-card:hover .tg-work-preview {
+    transform: translateX(6px);
+}
+
+
+/* =====================================
+   PROJECT PREVIEW MODAL
+===================================== */
+
+.tg-work-modal {
+    position: fixed;
+    inset: 0;
+    width: min(900px, 92vw);
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        #102c40,
+        #11131a
+    );
+    border: 1px solid rgba(22, 132, 199, 0.5);
+    border-radius: 18px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+}
+
+.tg-work-modal:not([open]) {
+    display: none;
+}
+
+.tg-work-modal[open] {
+    animation: tgModalOpen 0.3s ease both;
+}
+
+/* Darkened background */
+
+.tg-work-modal::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(5px);
+}
+
+html:has(.tg-work-modal[open]) {
+    overflow: hidden;
+}
+
+.tg-modal-body {
+    position: relative;
+}
+
+/* Close button */
+
+.tg-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #1684c7;
+    border-radius: 50%;
+    background: #11131a;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.tg-modal-close:hover {
+    background: #1684c7;
+}
+
+.tg-modal-close::before,
+.tg-modal-close::after {
+    content: none;
+}
+
+/* Project Picture */
+
+.tg-modal-image {
+    width: 100%;
+    background: #0b1824;
+}
+
+.tg-modal-image img {
+    display: block;
+    width: 100%;
+    max-height: 430px;
+    object-fit: contain;
+}
+
+/* Modal Text */
+
+.tg-modal-content {
+    padding: 35px;
+}
+
+.tg-modal-category {
+    color: #65b5e8;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.tg-modal-content h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    color: #ffffff;
+    margin: 12px 0 24px;
+}
+
+.tg-modal-content h3 {
+    font-size: 20px;
+    color: #65b5e8;
+    margin: 24px 0 10px;
+}
+
+.tg-modal-content p {
+    color: #c2ccd8;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Technology Tags */
+
+.tg-modal-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tg-modal-technologies span {
+    padding: 8px 16px;
+    border: 1px solid rgba(22, 132, 199, 0.6);
+    border-radius: 30px;
+    font-size: 13px;
+    color: #ffffff;
+    background: rgba(22, 132, 199, 0.08);
+}
+
+/* Opening Animation */
+
+@keyframes tgModalOpen {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =====================================
+   RESPONSIVENESS
+===================================== */
+
+@media (max-width: 768px) {
+
+    .tg-featured-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tg-work-cover {
+        min-height: 210px;
+    }
+
+    .tg-work-number {
+        font-size: 72px;
+    }
+
+    .tg-work-content {
+        padding: 24px;
+    }
+
+    .tg-modal-content {
+        padding: 22px;
+    }
+
+    .tg-modal-image img {
+        max-height: 280px;
+    }
+
+    .tg-work-modal {
+        width: 94vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tg-work-card,
+    .tg-work-preview,
+    .tg-modal-close {
+        transition: none;
+    }
+
+    .tg-work-modal[open] {
+        animation: none;
+    }
+}
+
+/* =====================================
+   FEATURED WORK CAPTION
+===================================== */
+
+.tg-featured-caption {
+    max-width: 750px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #b5c4d3;
+    margin-top: 14px;
+    margin-bottom: 40px;
+}
+
+/* =====================================
+   PROJECT MODAL
+===================================== */
+
+.tg-work-modal {
+    width: min(1100px, 94vw);
+    max-width: 94vw;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.tg-modal-body {
+    position: relative;
+}
+
+/* =====================================
+   THREE PHOTO GALLERY
+===================================== */
+
+.tg-project-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 60px 25px 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Photo container */
+.tg-project-gallery .tg-project-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 1px solid rgba(22, 132, 199, 0.3);
+    border-radius: 10px;
+    background: #0d1924;
+    overflow: hidden;
+    cursor: zoom-in;
+    transform: none;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+/* Remove conflicting button effects */
+.tg-project-gallery .tg-project-photo::before,
+.tg-project-gallery .tg-project-photo::after {
+    content: none;
+}
+
+.tg-project-gallery .tg-project-photo:hover {
+    transform: none;
+    background: #0d1924;
+    border-color: #1684C7;
+    box-shadow: 0 0 15px rgba(22, 132, 199, 0.25);
+}
+
+/* Gallery images */
+.tg-project-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
+}
+
+/* Expand photo icon */
+.tg-photo-expand {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 20, 30, 0.85);
+    color: #ffffff;
+    border: 1px solid #1684C7;
+    border-radius: 50%;
+    font-size: 22px;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 0.25s ease,
+                transform 0.25s ease;
+    pointer-events: none;
+}
+
+.tg-project-photo:hover .tg-photo-expand,
+.tg-project-photo:focus-visible .tg-photo-expand {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =====================================
+   EXPANDED IMAGE LIGHTBOX
+===================================== */
+
+.tg-project-lightbox {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(1350px, 94vw);
+    max-width: 94vw;
+    max-height: 92vh;
+    max-height: 92dvh;
+    padding: 55px 15px 15px;
+    background: #101c28;
+    border: 1px solid rgba(22, 132, 199, 0.6);
+    border-radius: 14px;
+    box-sizing: border-box;
+    overflow: auto;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.7);
+}
+
+.tg-project-lightbox:not([open]) {
+    display: none;
+}
+
+/* Blurred dark background */
+.tg-project-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px);
+}
+
+/* Expanded picture */
+#tg-lightbox-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 78vh;
+    margin: 0 auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Close button */
+.tg-lightbox-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: #111e29;
+    border: 1px solid #1684C7;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.tg-lightbox-close:hover {
+    background: #1684C7;
+}
+
+.tg-lightbox-close::before,
+.tg-lightbox-close::after {
+    content: none;
+}
+
+/* Opening animation */
+.tg-project-lightbox[open] {
+    animation: tgLightboxOpen 0.3s ease;
+}
+
+@keyframes tgLightboxOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Keyboard accessibility */
+.tg-project-photo:focus-visible,
+.tg-lightbox-close:focus-visible {
+    outline: 2px solid #71c5ff;
+    outline-offset: 3px;
+}
+
+/* Disable background scrolling */
+html:has(.tg-work-modal[open]),
+html:has(.tg-project-lightbox[open]) {
+    overflow: hidden;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    .tg-project-gallery {
+        gap: 8px;
+        padding: 55px 15px 15px;
+    }
+
+    .tg-photo-expand {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .tg-project-gallery {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .tg-project-lightbox {
+        width: 96vw;
+        padding: 55px 8px 8px;
+    }
+
+    #tg-lightbox-image {
+        max-height: 75vh;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tg-project-lightbox[open] {
+        animation: none;
+    }
+
+    .tg-project-photo,
+    .tg-photo-expand {
+        transition: none;
+    }
+
+}
+
+/* =========================================
+   FLAT MEMBER NAVIGATION BUTTONS
+========================================= */
+
+.member-portfolio a:is(
+    [href*="/member-one"],
+    [href*="/member-two"],
+    [href*="/member-three"],
+    [href*="/member-four"]
+) {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 12px 25px !important;
+    gap: 4px !important;
+    border-radius: 8px !important;
+    box-sizing: border-box;
+}
+
+/* Smaller member names */
+
+.member-portfolio a:is(
+    [href*="/member-one"],
+    [href*="/member-two"],
+    [href*="/member-three"],
+    [href*="/member-four"]
+) :is(h2, h3, h4, strong) {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+    margin: 3px 0 !important;
+}
+
+/* Reduce label and role spacing */
+
+.member-portfolio a:is(
+    [href*="/member-one"],
+    [href*="/member-two"],
+    [href*="/member-three"],
+    [href*="/member-four"]
+) :is(p, small, span) {
+    margin: 0 !important;
+    line-height: 1.4 !important;
+}
+
+/* Smaller role text */
+
+.member-portfolio a:is(
+    [href*="/member-one"],
+    [href*="/member-two"],
+    [href*="/member-three"],
+    [href*="/member-four"]
+) p {
+    font-size: 14px !important;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .member-portfolio a:is(
+        [href*="/member-one"],
+        [href*="/member-two"],
+        [href*="/member-three"],
+        [href*="/member-four"]
+    ) {
+        padding: 10px 18px !important;
+    }
+
+}
