@@ -4422,3 +4422,10 @@ html:has(.tg-project-lightbox[open]) {
 .tg-contact-submit::after {
     display: none !important;
 }
+
+/* MATCH MEMBER BUTTON ANIMATION */
+
+.member-portfolio a.tg-member-nav-card:is(.previous, .next) {
+    transition: background-position 0.5s ease !important;
+    transform: none !important;
+}
