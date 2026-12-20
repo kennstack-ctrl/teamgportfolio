@@ -4320,3 +4320,105 @@ html:has(.tg-project-lightbox[open]) {
     }
 
 }
+
+.member-portfolio .tg-member-nav-card .tg-hover-arrow {
+    font-size: 48px !important;
+    font-weight: 900 !important;
+    line-height: 0.8 !important;
+    vertical-align: middle;
+    margin: 0 10px !important;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+
+/* DIRECTIONAL MEMBER NAVIGATION HOVER */
+
+/* Previous member - Right to Left */
+.member-portfolio a.tg-member-nav-card.previous {
+    background: linear-gradient(
+        to left,
+        #1684C7 50%,
+        #111e2b 50%
+    ) !important;
+
+    background-size: 200% 100% !important;
+    background-position: left center !important;
+    transition: background-position 0.3s ease !important;
+}
+
+/* Next member - Left to Right */
+.member-portfolio a.tg-member-nav-card.next {
+    background: linear-gradient(
+        to right,
+        #1684C7 50%,
+        #111e2b 50%
+    ) !important;
+
+    background-size: 200% 100% !important;
+    background-position: right center !important;
+    transition: background-position 0.3s ease !important;
+}
+
+/* Previous hover */
+.member-portfolio a.tg-member-nav-card.previous:hover {
+    background-position: right center !important;
+    transform: none !important;
+}
+
+/* Next hover */
+.member-portfolio a.tg-member-nav-card.next:hover {
+    background-position: left center !important;
+    transform: none !important;
+}
+
+/* White text on hover */
+.member-portfolio .tg-member-nav-card:hover :is(
+    h3, p, small, span
+) {
+    color: #ffffff !important;
+}
+
+/* FIX MEMBER BUTTON EDGE GAPS */
+
+.member-portfolio a.tg-member-nav-card:is(.previous, .next) {
+    background-origin: border-box !important;
+    background-clip: border-box !important;
+    background-size: 200% 100% !important;
+    background-repeat: no-repeat !important;
+
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Remove unwanted inner shadows */
+.member-portfolio a.tg-member-nav-card:hover {
+    box-shadow: none !important;
+}
+
+/* SEND MESSAGE - SIMPLE HOVER */
+
+.tg-contact-submit {
+    background: #1684C7 !important;
+    color: #ffffff !important;
+
+    transition: background-color 0.2s ease !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Hover colour */
+.tg-contact-submit:not(:disabled):hover {
+    background: #0d6396 !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Disable sliding layers */
+.tg-contact-submit::before,
+.tg-contact-submit::after {
+    display: none !important;
+}

@@ -123,7 +123,7 @@ $members = [
                 <div class="team-info">
                     <h3><?php echo esc_html($member['name']); ?></h3>
                     <p><?php echo esc_html($member['role']); ?></p>
-                    <span>VIEW PROFILE →</span>
+                    <span>VIEW PROFILE </span>
                 </div>
 
             </a>

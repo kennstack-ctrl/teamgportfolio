@@ -320,7 +320,7 @@ if (
                         <h3>GITHUB</h3>
 
                         <span>
-                            Explore our repository &rarr;
+                            Explore our repository 
                         </span>
 
                     </div>
@@ -423,7 +423,7 @@ if (
 
     <button type="submit"
             class="tg-contact-submit">
-        Send Message &rarr;
+        Send Message
     </button>
 
     <p id="tg-contact-status"
@@ -467,7 +467,7 @@ if (
             <a class="tg-contact-btn primary"
                href="<?php echo esc_url(home_url('/')); ?>">
 
-                &larr; Back to Home
+              Back to Home
 
             </a>
 

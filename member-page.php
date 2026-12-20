@@ -2196,7 +2196,7 @@ body.tg-animations-ready .member-portfolio .tg-reveal:focus-within {
                onmouseover="this.style.background='#0d6396'"
                onmouseout="this.style.background='#1684C7'">
 
-                &#8592; Back to TeamGene
+                 Back to TeamGene
 
             </a>
 

@@ -304,25 +304,25 @@
             <div class="tg-about-expertise-item">
                 <span>01</span>
                 <h3>Project Planning and Management</h3>
-                <span aria-hidden="true">&rarr;</span>
+                <span aria-hidden="true"></span>
             </div>
 
             <div class="tg-about-expertise-item">
                 <span>02</span>
                 <h3>System Analysis and Design</h3>
-                <span aria-hidden="true">&rarr;</span>
+                <span aria-hidden="true"></span>
             </div>
 
             <div class="tg-about-expertise-item">
                 <span>03</span>
                 <h3>Technical Research and Documentation</h3>
-                <span aria-hidden="true">&rarr;</span>
+                <span aria-hidden="true"></span>
             </div>
 
             <div class="tg-about-expertise-item">
                 <span>04</span>
                 <h3>Software and Web Development</h3>
-                <span aria-hidden="true">&rarr;</span>
+                <span aria-hidden="true"></span>
             </div>
 
         </div>
@@ -347,7 +347,7 @@
 
             <a class="tg-about-btn primary"
                href="<?php echo esc_url(home_url('/team/')); ?>">
-                Meet Our Team &rarr;
+                Meet Our Team
             </a>
 
             <a class="tg-about-btn secondary"
